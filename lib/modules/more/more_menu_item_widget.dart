@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: own row.
 import 'package:flutter/material.dart';
 import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
@@ -19,22 +20,33 @@ class MoreMenuItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-    
+    final main = color ?? AppColors.primaryNavy;
+    return InkWell(
       onTap: onTap,
-   
-      
-      horizontalTitleGap: 0,
-      leading:  Icon(menuItem.icon, color: color ?? AppColors.iconSecondary, size: 24,),
-      title: Text(
-        menuItem.title,
-        style: TbTextStyles.bodyMedium.copyWith(
-          color: color ?? AppColors.textSecondary,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        child: Row(
+          spacing: 14,
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: AppColors.cream,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(menuItem.icon, color: main, size: 22),
+            ),
+            Expanded(
+              child: Text(
+                menuItem.title,
+                style: TbTextStyles.labelLarge.copyWith(color: main),
+              ),
+            ),
+            if (showTrailing) Icon(Icons.arrow_forward, size: 20, color: main),
+          ],
         ),
       ),
-      trailing: showTrailing ?  Icon(Icons.chevron_right, color: color ?? AppColors.iconDisabled,) : null,
     );
-
-
   }
 }

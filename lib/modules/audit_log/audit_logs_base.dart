@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: own card, a tap opens the entry.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -11,6 +12,8 @@ import 'package:thingsboard_app/modules/audit_log/audit_log_details_page.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/translation_utils.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
+import 'package:thingsboard_app/tvt/ui/tvt_widgets.dart';
 
 mixin AuditLogsBase on EntitiesBase<AuditLog, TimePageLink> {
   @override
@@ -50,7 +53,7 @@ class AuditLogCard extends StatefulWidget {
 }
 
 class _AuditLogCardState extends State<AuditLogCard> {
-  final entityDateFormat = DateFormat('yyyy-MM-dd');
+  final entityDateFormat = DateFormat('yyyy-MM-dd HH:mm');
 
   @override
   void didUpdateWidget(AuditLogCard oldWidget) {
@@ -59,154 +62,32 @@ class _AuditLogCardState extends State<AuditLogCard> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: Container(
-            alignment: Alignment.centerLeft,
-            child: Container(
-              width: 4,
-              decoration: BoxDecoration(
-                color:
-                    widget.auditLog.actionStatus == ActionStatus.SUCCESS
-                        ? const Color(0xFF008A00)
-                        : const Color(0xFFFF0000),
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(4),
-                  bottomLeft: Radius.circular(4),
-                ),
-              ),
+    final log = widget.auditLog;
+    return InkWell(
+      onTap: () => _auditLogDetails(log),
+      child: TvtCardContent(
+        title: log.entityName ?? '',
+        trailing: TvtPill(
+          log.actionStatus.getTranslatedActionStatus(context),
+          log.actionStatus == ActionStatus.SUCCESS
+              ? AppColors.stateOk
+              : AppColors.textError,
+        ),
+        values: [
+          (S.of(context).type, log.actionType.getTranslatedActionType(context)),
+          (
+            S.of(context).entityType,
+            log.entityId.entityType.getTranslatedEntityType(context),
+          ),
+          (
+            S.of(context).created,
+            entityDateFormat.format(
+              DateTime.fromMillisecondsSinceEpoch(log.createdTime!),
             ),
           ),
-        ),
-        Row(
-          children: [
-            const SizedBox(width: 4),
-            Flexible(
-              fit: FlexFit.tight,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const SizedBox(width: 16),
-                      Flexible(
-                        fit: FlexFit.tight,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const SizedBox(height: 12),
-                            Row(
-                              spacing: 8,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    widget.auditLog.entityName ?? '',
-                                    maxLines: 2,
-                                    // minFontSize: 8,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      color: Color(0xFF282828),
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 14,
-                                      height: 20 / 14,
-                                    ),
-                                  ),
-                                ),
-                                Text(
-                                  entityDateFormat.format(
-                                    DateTime.fromMillisecondsSinceEpoch(
-                                      widget.auditLog.createdTime!,
-                                    ),
-                                  ),
-                                  style: const TextStyle(
-                                    color: Color(0xFFAFAFAF),
-                                    fontWeight: FontWeight.normal,
-                                    fontSize: 12,
-                                    height: 16 / 12,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Flexible(
-                                  fit: FlexFit.tight,
-                                  child: Text(
-                                    widget.auditLog.entityId.entityType
-                                        .getTranslatedEntityType(context),
-                                    style: const TextStyle(
-                                      color: Color(0xFFAFAFAF),
-                                      fontWeight: FontWeight.normal,
-                                      fontSize: 12,
-                                      height: 16 / 12,
-                                    ),
-                                  ),
-                                ),
-                                Text(
-                                  widget.auditLog.actionStatus
-                                      .getTranslatedActionStatus(context),
-                                  style: TextStyle(
-                                    color:
-                                        widget.auditLog.actionStatus ==
-                                                ActionStatus.SUCCESS
-                                            ? const Color(0xFF008A00)
-                                            : const Color(0xFFFF0000),
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 12,
-                                    height: 16 / 12,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      const SizedBox(width: 16),
-                      Flexible(
-                        fit: FlexFit.tight,
-                        child: Text(
-                          widget.auditLog.actionType.getTranslatedActionType(
-                            context,
-                          ),
-                          style: const TextStyle(
-                            color: Color(0xFF282828),
-                            fontWeight: FontWeight.normal,
-                            fontSize: 14,
-                            height: 20 / 14,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 32),
-                      CircleAvatar(
-                        radius: 16,
-                        backgroundColor: const Color(0xffF0F4F9),
-                        child: IconButton(
-                          icon: const Icon(Icons.code, size: 18),
-                          padding: const EdgeInsets.all(7.0),
-                          onPressed: () => _auditLogDetails(widget.auditLog),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ],
+        ],
+        opens: true,
+      ),
     );
   }
 

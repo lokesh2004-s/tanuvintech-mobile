@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: no stored server address.
 import 'package:event_bus/event_bus.dart';
 import 'package:get_it/get_it.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
@@ -48,7 +49,7 @@ Future<void> setUpRootDependencies() async {
       () => LocalDatabaseService(storage: getIt(), logger: getIt()),
     )
     ..registerLazySingleton<IEndpointService>(
-      () => EndpointService(databaseService: getIt()),
+      () => EndpointService(),
     )
     ..registerLazySingleton<IOverlayService>(() => OverlayService())
     ..registerLazySingleton<ITbImageGalleryService>(() => TbImageGalleryService())

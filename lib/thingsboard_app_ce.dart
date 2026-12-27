@@ -1,5 +1,7 @@
+// Modified by Tanuvintech: Back is handled by the app; licences.
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_localized_locales/flutter_localized_locales.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -37,6 +39,13 @@ class ThingsboardApp extends HookConsumerWidget {
           theme: tbCeTheme,
           darkTheme: tbDarkTheme,
           routerConfig: router,
+          // Modified by Tanuvintech: the app always handles Back itself (it asks
+          // before it closes). Without this, Android 16 closes the app after a
+          // return from another tab, because only the inner navigator reports.
+          onNavigationNotification: (_) {
+            SystemNavigator.setFrameworkHandlesBack(true);
+            return true;
+          },
         ),
    )
     );

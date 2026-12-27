@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: translated texts.
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -59,7 +60,7 @@ class TwoFactorAuthForceDescription extends StatelessWidget {
                       '${LoginRoutes.login}${LoginRoutes.mfaConfigure}?force=true',
                     );
                   },
-                  child: const Text('Set up verification method'),
+                  child: Text(S.of(context).setUpVerificationMethod),
                 ),
               ),
             ),

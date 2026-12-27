@@ -1,7 +1,9 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'dart:math' show pi;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/bloc/alarm_assignee/alarm_assignee_bloc.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/bloc/alarm_assignee/alarm_assignee_event.dart';
@@ -44,8 +46,8 @@ class AlarmAssigneeWidget extends StatelessWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: 38),
           decoration: BoxDecoration(
-            border: Border.all(color: Colors.black.withValues(alpha: 0.12)),
-            borderRadius: BorderRadius.circular(4),
+            border: Border.all(color: AppColors.bordersLight),
+            borderRadius: BorderRadius.circular(20),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: BlocBuilder<AlarmAssigneeBloc, AlarmAssigneeState>(
@@ -56,7 +58,7 @@ class AlarmAssigneeWidget extends StatelessWidget {
                     children: [
                       Icon(
                         Icons.account_circle,
-                        color: Colors.black.withValues(alpha: 0.38),
+                        color: AppColors.textTertiary,
                       ),
                       const SizedBox(width: 8),
                       Text(
@@ -64,7 +66,7 @@ class AlarmAssigneeWidget extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w400,
-                          color: Colors.black.withValues(alpha: 0.38),
+                          color: AppColors.textTertiary,
                         ),
                       ),
                       const Spacer(),
@@ -72,7 +74,7 @@ class AlarmAssigneeWidget extends StatelessWidget {
                         angle: -pi / 2,
                         child: Icon(
                           Icons.arrow_left_outlined,
-                          color: Colors.black.withValues(alpha: .38),
+                          color: const Color(0xFF62667A),
                         ),
                       ),
                     ],
@@ -97,7 +99,7 @@ class AlarmAssigneeWidget extends StatelessWidget {
                         angle: -pi / 2,
                         child: Icon(
                           Icons.arrow_left_outlined,
-                          color: Colors.black.withValues(alpha: .38),
+                          color: const Color(0xFF62667A),
                         ),
                       ),
                     ],

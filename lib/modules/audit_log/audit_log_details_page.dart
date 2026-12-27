@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -16,13 +17,13 @@ class AuditLogDetailsPage extends StatefulWidget {
 
 class _AuditLogDetailsPageState extends State<AuditLogDetailsPage> {
   final labelTextStyle = const TextStyle(
-    color: Color(0xFF757575),
+    color: Color(0xFF62667A),
     fontSize: 14,
     height: 20 / 14,
   );
 
   final valueTextStyle = const TextStyle(
-    color: Color(0xFF282828),
+    color: Color(0xFF1B2543),
     fontSize: 14,
     height: 20 / 14,
   );
@@ -107,14 +108,14 @@ class _AuditLogDetailsPageState extends State<AuditLogDetailsPage> {
           padding: const EdgeInsets.fromLTRB(16, 18, 48, 18),
           margin: const EdgeInsets.only(top: 6),
           decoration: BoxDecoration(
-            border: Border.all(color: const Color(0xFFDEDEDE)),
-            borderRadius: BorderRadius.circular(4),
+            border: Border.all(color: const Color(0xFFE8DCC8)),
+            borderRadius: BorderRadius.circular(12),
           ),
           child: SingleChildScrollView(
             child: SelectableText(
               content,
               style: const TextStyle(
-                color: Color(0xFF282828),
+                color: Color(0xFF1B2543),
                 fontSize: 14,
                 height: 20 / 14,
               ),
@@ -130,7 +131,7 @@ class _AuditLogDetailsPageState extends State<AuditLogDetailsPage> {
             child: Text(
               title,
               style: const TextStyle(
-                color: Color(0xFF757575),
+                color: Color(0xFF62667A),
                 fontSize: 12,
                 height: 14 / 12,
               ),

@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: filter button in line.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:preload_page_view/preload_page_view.dart';
@@ -51,6 +52,7 @@ class _AlarmsPageState extends State<AlarmsPage>
                   ),
                   actions: [
                     Stack(
+ alignment: Alignment.center,
                       children: [
                         IconButton(
                           icon: const Icon(Icons.filter_list),
@@ -66,8 +68,8 @@ class _AlarmsPageState extends State<AlarmsPage>
                           builder: (context, state) {
                             if (state is AlarmsFilterActivatedState) {
                               return Positioned(
-                                right: 13,
-                                top: 13,
+                                right: 11,
+                                top: 20,
                                 child: Container(
                                   height: 8,
                                   width: 8,

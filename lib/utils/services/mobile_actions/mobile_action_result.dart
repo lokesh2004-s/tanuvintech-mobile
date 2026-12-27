@@ -1,4 +1,4 @@
-import 'package:thingsboard_app/utils/services/mobile_actions/results/device_provisioning_result.dart';
+// Modified by Tanuvintech: no device provisioning.
 import 'package:thingsboard_app/utils/services/mobile_actions/results/image_result.dart';
 import 'package:thingsboard_app/utils/services/mobile_actions/results/launch_result.dart';
 import 'package:thingsboard_app/utils/services/mobile_actions/results/location_result.dart';
@@ -20,10 +20,6 @@ abstract  class MobileActionResult {
 
   factory MobileActionResult.location(num latitude, num longitude) {
     return LocationResult(latitude, longitude);
-  }
-
-  factory MobileActionResult.provisioning(String deviceName) {
-    return DeviceProvisioningResult(deviceName);
   }
 
   Map<String, dynamic> toJson() {

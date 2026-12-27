@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: Tanuvintech colours.
 
 import 'package:flutter/material.dart';
 import 'package:thingsboard_app/config/themes/app_colors.dart';
@@ -14,8 +15,8 @@ ThemeData tbDarkTheme = ThemeData(
   primarySwatch: AppColors.darkPrimarySwatch,
   brightness: Brightness.dark,
   colorScheme: darkTheme.colorScheme.copyWith(
-    primary: AppColors.darkPrimaryBlue,
-    secondary: Colors.deepOrange,
+    primary: AppColors.darkPrimaryNavy,
+    secondary: AppColors.accentAmber,
   ),
   
   inputDecorationTheme: InputDecorationTheme(
@@ -29,7 +30,7 @@ ThemeData tbDarkTheme = ThemeData(
       Set<WidgetState> states,
     ) {
       final Color color = states.contains(WidgetState.focused)
-          ? AppColors.darkPrimaryBlue
+          ? AppColors.darkPrimaryNavy
           : AppColors.textTertiary;
       return TbTextStyles.labelSmall.copyWith(color: color);
     }),
@@ -40,7 +41,7 @@ ThemeData tbDarkTheme = ThemeData(
       color: AppColors.textError,
     ),
     focusedBorder: OutlineInputBorder(
-      borderSide: const BorderSide(color: AppColors.darkPrimaryBlue, width: 2),
+      borderSide: const BorderSide(color: AppColors.darkPrimaryNavy, width: 2),
       borderRadius: BorderRadius.circular(4),
     ),
     enabledBorder: OutlineInputBorder(
@@ -59,13 +60,13 @@ ThemeData tbDarkTheme = ThemeData(
       borderSide: const BorderSide(color: AppColors.borderError),
       borderRadius: BorderRadius.circular(4),
     ),
-    focusColor: AppColors.darkPrimaryBlue,
+    focusColor: AppColors.darkPrimaryNavy,
   ),
   
   textSelectionTheme: TextSelectionThemeData(
-    cursorColor: AppColors.darkPrimaryBlue,
-    selectionHandleColor: AppColors.darkPrimaryBlue,
-    selectionColor: AppColors.darkPrimaryBlue.withValues(alpha: 0.2),
+    cursorColor: AppColors.darkPrimaryNavy,
+    selectionHandleColor: AppColors.darkPrimaryNavy,
+    selectionColor: AppColors.darkPrimaryNavy.withValues(alpha: 0.2),
   ),
   
   appBarTheme: const AppBarTheme(
@@ -78,7 +79,7 @@ ThemeData tbDarkTheme = ThemeData(
   
   bottomNavigationBarTheme: const BottomNavigationBarThemeData(
     backgroundColor: AppColors.black,
-    selectedItemColor: AppColors.darkPrimaryBlue,
+    selectedItemColor: AppColors.darkPrimaryNavy,
     unselectedItemColor: AppColors.surfaceLight,
     showSelectedLabels: true,
     showUnselectedLabels: true,
@@ -87,7 +88,7 @@ ThemeData tbDarkTheme = ThemeData(
   
   textButtonTheme: TextButtonThemeData(
     style: TextButton.styleFrom(
-      foregroundColor: AppColors.darkPrimaryBlue,
+      foregroundColor: AppColors.darkPrimaryNavy,
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
       textStyle: TbTextStyles.labelMedium,
       shape: RoundedRectangleBorder(
@@ -98,8 +99,8 @@ ThemeData tbDarkTheme = ThemeData(
   
   outlinedButtonTheme: OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
-      foregroundColor: AppColors.darkPrimaryBlue,
-      side: const BorderSide(color: AppColors.darkPrimaryBlue),
+      foregroundColor: AppColors.darkPrimaryNavy,
+      side: const BorderSide(color: AppColors.darkPrimaryNavy),
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
       textStyle: TbTextStyles.labelMedium,
       shape: RoundedRectangleBorder(
@@ -110,7 +111,7 @@ ThemeData tbDarkTheme = ThemeData(
   
   filledButtonTheme: FilledButtonThemeData(
     style: FilledButton.styleFrom(
-      backgroundColor: AppColors.darkPrimaryBlue,
+      backgroundColor: AppColors.darkPrimaryNavy,
       foregroundColor: AppColors.white,
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
       textStyle: TbTextStyles.labelMedium,
@@ -122,7 +123,7 @@ ThemeData tbDarkTheme = ThemeData(
   
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
-      backgroundColor: AppColors.darkPrimaryBlue,
+      backgroundColor: AppColors.darkPrimaryNavy,
       foregroundColor: AppColors.white,
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
       textStyle: TbTextStyles.labelMedium,

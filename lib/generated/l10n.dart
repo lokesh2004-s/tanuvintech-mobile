@@ -54,9 +54,9 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `ThingsBoard`
+  /// `Tanuvintech`
   String get appTitle {
-    return Intl.message('ThingsBoard', name: 'appTitle', desc: '', args: []);
+    return Intl.message('Tanuvintech', name: 'appTitle', desc: '', args: []);
   }
 
   /// `Home`
@@ -161,16 +161,6 @@ class S {
     return Intl.message('Log In', name: 'login', desc: '', args: []);
   }
 
-  /// `ThingsBoard Logo`
-  String get logoDefaultValue {
-    return Intl.message(
-      'ThingsBoard Logo',
-      name: 'logoDefaultValue',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Login to your account`
   String get loginToYourAccount {
     return Intl.message(
@@ -186,16 +176,6 @@ class S {
     return Intl.message('Email', name: 'email', desc: '', args: []);
   }
 
-  /// `Email is required.`
-  String get emailRequireText {
-    return Intl.message(
-      'Email is required.',
-      name: 'emailRequireText',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Invalid email format.`
   String get emailInvalidText {
     return Intl.message(
@@ -206,24 +186,9 @@ class S {
     );
   }
 
-  /// `username`
-  String get username {
-    return Intl.message('username', name: 'username', desc: '', args: []);
-  }
-
   /// `Password`
   String get password {
     return Intl.message('Password', name: 'password', desc: '', args: []);
-  }
-
-  /// `Password is required.`
-  String get passwordRequireText {
-    return Intl.message(
-      'Password is required.',
-      name: 'passwordRequireText',
-      desc: '',
-      args: [],
-    );
   }
 
   /// `Forgot Password?`
@@ -261,16 +226,6 @@ class S {
     return Intl.message(
       'Request password reset',
       name: 'requestPasswordReset',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Password reset link was successfully sent!`
-  String get passwordResetLinkSuccessfullySentNotification {
-    return Intl.message(
-      'Password reset link was successfully sent!',
-      name: 'passwordResetLinkSuccessfullySentNotification',
       desc: '',
       args: [],
     );
@@ -556,21 +511,6 @@ class S {
     );
   }
 
-  /// `First Name`
-  String get firstNameUpper {
-    return Intl.message(
-      'First Name',
-      name: 'firstNameUpper',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Last Name`
-  String get lastNameUpper {
-    return Intl.message('Last Name', name: 'lastNameUpper', desc: '', args: []);
-  }
-
   /// `Profile successfully updated`
   String get profileSuccessNotification {
     return Intl.message(
@@ -624,11 +564,6 @@ class S {
       desc: '',
       args: [],
     );
-  }
-
-  /// `Continue`
-  String get continueText {
-    return Intl.message('Continue', name: 'continueText', desc: '', args: []);
   }
 
   /// `Resend code`
@@ -736,16 +671,6 @@ class S {
     );
   }
 
-  /// `Verification code is incorrect`
-  String get verificationCodeIncorrect {
-    return Intl.message(
-      'Verification code is incorrect',
-      name: 'verificationCodeIncorrect',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Too many requests check verification code`
   String get verificationCodeManyRequest {
     return Intl.message(
@@ -821,16 +746,6 @@ class S {
     );
   }
 
-  /// `Email verification`
-  String get emailVerification {
-    return Intl.message(
-      'Email verification',
-      name: 'emailVerification',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `An email with verification details was sent to the specified email address `
   String get emailVerificationSentText {
     return Intl.message(
@@ -841,69 +756,9 @@ class S {
     );
   }
 
-  /// `Please follow instructions provided in the email in order to complete your sign up procedure. Note: if you haven't seen the email for a while, please check your 'spam' folder or try to resend email by clicking 'Resend' button.`
-  String get emailVerificationInstructionsText {
-    return Intl.message(
-      'Please follow instructions provided in the email in order to complete your sign up procedure. Note: if you haven\'t seen the email for a while, please check your \'spam\' folder or try to resend email by clicking \'Resend\' button.',
-      name: 'emailVerificationInstructionsText',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Resend`
   String get resend {
     return Intl.message('Resend', name: 'resend', desc: '', args: []);
-  }
-
-  /// `Activating account...`
-  String get activatingAccount {
-    return Intl.message(
-      'Activating account...',
-      name: 'activatingAccount',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Account successfully activated!`
-  String get accountActivated {
-    return Intl.message(
-      'Account successfully activated!',
-      name: 'accountActivated',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Email verified`
-  String get emailVerified {
-    return Intl.message(
-      'Email verified',
-      name: 'emailVerified',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Your account is currently activating.\nPlease wait...`
-  String get activatingAccountText {
-    return Intl.message(
-      'Your account is currently activating.\nPlease wait...',
-      name: 'activatingAccountText',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Congratulations!\nYour {appTitle} account has been activated.\nNow you can login to your {appTitle} space.`
-  String accountActivatedText(Object appTitle) {
-    return Intl.message(
-      'Congratulations!\nYour $appTitle account has been activated.\nNow you can login to your $appTitle space.',
-      name: 'accountActivatedText',
-      desc: '',
-      args: [appTitle],
-    );
   }
 
   /// `Privacy Policy`
@@ -921,11 +776,6 @@ class S {
     return Intl.message('Cancel', name: 'cancel', desc: '', args: []);
   }
 
-  /// `Accept`
-  String get accept {
-    return Intl.message('Accept', name: 'accept', desc: '', args: []);
-  }
-
   /// `Terms of Use`
   String get termsOfUse {
     return Intl.message('Terms of Use', name: 'termsOfUse', desc: '', args: []);
@@ -936,139 +786,9 @@ class S {
     return Intl.message('First name', name: 'firstName', desc: '', args: []);
   }
 
-  /// `First name is required.`
-  String get firstNameRequireText {
-    return Intl.message(
-      'First name is required.',
-      name: 'firstNameRequireText',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Last name`
   String get lastName {
     return Intl.message('Last name', name: 'lastName', desc: '', args: []);
-  }
-
-  /// `Last name is required.`
-  String get lastNameRequireText {
-    return Intl.message(
-      'Last name is required.',
-      name: 'lastNameRequireText',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Create a password`
-  String get createPassword {
-    return Intl.message(
-      'Create a password',
-      name: 'createPassword',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Repeat your password`
-  String get repeatPassword {
-    return Intl.message(
-      'Repeat your password',
-      name: 'repeatPassword',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `I'm not a robot`
-  String get imNotARobot {
-    return Intl.message(
-      'I\'m not a robot',
-      name: 'imNotARobot',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Sign up`
-  String get signUp {
-    return Intl.message('Sign up', name: 'signUp', desc: '', args: []);
-  }
-
-  /// `Already have an account?`
-  String get alreadyHaveAnAccount {
-    return Intl.message(
-      'Already have an account?',
-      name: 'alreadyHaveAnAccount',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Sign In`
-  String get signIn {
-    return Intl.message('Sign In', name: 'signIn', desc: '', args: []);
-  }
-
-  /// `Your password must be at least 6 characters long`
-  String get invalidPasswordLengthMessage {
-    return Intl.message(
-      'Your password must be at least 6 characters long',
-      name: 'invalidPasswordLengthMessage',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `You must confirm that you are not a robot`
-  String get confirmNotRobotMessage {
-    return Intl.message(
-      'You must confirm that you are not a robot',
-      name: 'confirmNotRobotMessage',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `You must accept our Privacy Policy`
-  String get acceptPrivacyPolicyMessage {
-    return Intl.message(
-      'You must accept our Privacy Policy',
-      name: 'acceptPrivacyPolicyMessage',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `You must accept our Terms of Use`
-  String get acceptTermsOfUseMessage {
-    return Intl.message(
-      'You must accept our Terms of Use',
-      name: 'acceptTermsOfUseMessage',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Inactive user already exists`
-  String get inactiveUserAlreadyExists {
-    return Intl.message(
-      'Inactive user already exists',
-      name: 'inactiveUserAlreadyExists',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `There is already registered user with unverified email address.\nClick 'Resend' button if you wish to resend verification email.`
-  String get inactiveUserAlreadyExistsMessage {
-    return Intl.message(
-      'There is already registered user with unverified email address.\nClick \'Resend\' button if you wish to resend verification email.',
-      name: 'inactiveUserAlreadyExistsMessage',
-      desc: '',
-      args: [],
-    );
   }
 
   /// `Assignee`
@@ -1156,21 +876,6 @@ class S {
     );
   }
 
-  /// `Select users`
-  String get selectUser {
-    return Intl.message('Select users', name: 'selectUser', desc: '', args: []);
-  }
-
-  /// `Assigned to me`
-  String get assignedToMe {
-    return Intl.message(
-      'Assigned to me',
-      name: 'assignedToMe',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Clear`
   String get clear {
     return Intl.message('Clear', name: 'clear', desc: '', args: []);
@@ -1184,6 +889,16 @@ class S {
   /// `Edit`
   String get edit {
     return Intl.message('Edit', name: 'edit', desc: '', args: []);
+  }
+
+  /// `Edit profile`
+  String get editProfile {
+    return Intl.message(
+      'Edit profile',
+      name: 'editProfile',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Delete`
@@ -1291,61 +1006,6 @@ class S {
     );
   }
 
-  /// `Choose region`
-  String get chooseRegion {
-    return Intl.message(
-      'Choose region',
-      name: 'chooseRegion',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Select region`
-  String get selectRegion {
-    return Intl.message(
-      'Select region',
-      name: 'selectRegion',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `North America`
-  String get northAmerica {
-    return Intl.message(
-      'North America',
-      name: 'northAmerica',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Europe`
-  String get europe {
-    return Intl.message('Europe', name: 'europe', desc: '', args: []);
-  }
-
-  /// `N. Virginia`
-  String get northAmericaRegionShort {
-    return Intl.message(
-      'N. Virginia',
-      name: 'northAmericaRegionShort',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Frankfurt`
-  String get europeRegionShort {
-    return Intl.message(
-      'Frankfurt',
-      name: 'europeRegionShort',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Device list`
   String get deviceList {
     return Intl.message('Device list', name: 'deviceList', desc: '', args: []);
@@ -1383,179 +1043,9 @@ class S {
     );
   }
 
-  /// `Enter PIN of {deviceName} to confirm proof of possession`
-  String popTitle(Object deviceName) {
-    return Intl.message(
-      'Enter PIN of $deviceName to confirm proof of possession',
-      name: 'popTitle',
-      desc: '',
-      args: [deviceName],
-    );
-  }
-
   /// `Next`
   String get next {
     return Intl.message('Next', name: 'next', desc: '', args: []);
-  }
-
-  /// `Confirmation`
-  String get confirmation {
-    return Intl.message(
-      'Confirmation',
-      name: 'confirmation',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `To provision your new device, please make sure that your phone’s Bluetooth is turned on and within range of your new device`
-  String get bleHelpMessage {
-    return Intl.message(
-      'To provision your new device, please make sure that your phone’s Bluetooth is turned on and within range of your new device',
-      name: 'bleHelpMessage',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Wi-Fi password`
-  String get wifiPassword {
-    return Intl.message(
-      'Wi-Fi password',
-      name: 'wifiPassword',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `To continue setup of your device {deviceName}, please provide your Network's credentials.`
-  String wifiHelpMessage(Object deviceName) {
-    return Intl.message(
-      'To continue setup of your device $deviceName, please provide your Network\'s credentials.',
-      name: 'wifiHelpMessage',
-      desc: '',
-      args: [deviceName],
-    );
-  }
-
-  /// `Enter password for {network}`
-  String wifiPasswordMessage(Object network) {
-    return Intl.message(
-      'Enter password for $network',
-      name: 'wifiPasswordMessage',
-      desc: '',
-      args: [network],
-    );
-  }
-
-  /// `Devices not found. Please make sure that your phone’s Bluetooth is turned on and within range of your new device.`
-  String get deviceNotFoundMessage {
-    return Intl.message(
-      'Devices not found. Please make sure that your phone’s Bluetooth is turned on and within range of your new device.',
-      name: 'deviceNotFoundMessage',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `You don't have enough permissions for "{permissions}" to proceed. Please grant the required permissions and tap "Try Again".`
-  String permissionsNotEnoughMessage(Object permissions) {
-    return Intl.message(
-      'You don\'t have enough permissions for "$permissions" to proceed. Please grant the required permissions and tap "Try Again".',
-      name: 'permissionsNotEnoughMessage',
-      desc: '',
-      args: [permissions],
-    );
-  }
-
-  /// `Sending Wi-Fi credentials`
-  String get sendingWifiCredentials {
-    return Intl.message(
-      'Sending Wi-Fi credentials',
-      name: 'sendingWifiCredentials',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Confirming Wi-Fi connection`
-  String get confirmingWifiConnection {
-    return Intl.message(
-      'Confirming Wi-Fi connection',
-      name: 'confirmingWifiConnection',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Device has been successfully provisioned`
-  String get provisionedSuccessfully {
-    return Intl.message(
-      'Device has been successfully provisioned',
-      name: 'provisionedSuccessfully',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Return to dashboard`
-  String get returnToDashboard {
-    return Intl.message(
-      'Return to dashboard',
-      name: 'returnToDashboard',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Cannot establish session with device {deviceName}. Please try again`
-  String cannotEstablishSession(Object deviceName) {
-    return Intl.message(
-      'Cannot establish session with device $deviceName. Please try again',
-      name: 'cannotEstablishSession',
-      desc: '',
-      args: [deviceName],
-    );
-  }
-
-  /// `Claiming device`
-  String get claimingDevice {
-    return Intl.message(
-      'Claiming device',
-      name: 'claimingDevice',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Device claiming done`
-  String get claimingDeviceDone {
-    return Intl.message(
-      'Device claiming done',
-      name: 'claimingDeviceDone',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Device has been\nsuccessfully claimed`
-  String get claimingMessageSuccess {
-    return Intl.message(
-      'Device has been\nsuccessfully claimed',
-      name: 'claimingMessageSuccess',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `You don't have enough permissions for "{permissions}" to proceed. Please open app settings, grant permissions and trap "Try Again".`
-  String openAppSettingsToGrantPermissionMessage(Object permissions) {
-    return Intl.message(
-      'You don\'t have enough permissions for "$permissions" to proceed. Please open app settings, grant permissions and trap "Try Again".',
-      name: 'openAppSettingsToGrantPermissionMessage',
-      desc: '',
-      args: [permissions],
-    );
   }
 
   /// `Scan a code`
@@ -1636,26 +1126,6 @@ class S {
   /// `Scan QR code`
   String get scanQrCode {
     return Intl.message('Scan QR code', name: 'scanQrCode', desc: '', args: []);
-  }
-
-  /// `An empty request data received.`
-  String get anEmptyRequestDataReceived {
-    return Intl.message(
-      'An empty request data received.',
-      name: 'anEmptyRequestDataReceived',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Something went wrong ... Rollback`
-  String get somethingWentWrongRollback {
-    return Intl.message(
-      'Something went wrong ... Rollback',
-      name: 'somethingWentWrongRollback',
-      desc: '',
-      args: [],
-    );
   }
 
   /// `Search results`
@@ -1835,16 +1305,6 @@ class S {
     return Intl.message('Close', name: 'close', desc: '', args: []);
   }
 
-  /// `Code verification failed!`
-  String get codeVerificationFailed {
-    return Intl.message(
-      'Code verification failed!',
-      name: 'codeVerificationFailed',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Fatal error`
   String get fatalError {
     return Intl.message('Fatal error', name: 'fatalError', desc: '', args: []);
@@ -1905,46 +1365,6 @@ class S {
     );
   }
 
-  /// `Open Wi-Fi settings`
-  String get openWifiSettings {
-    return Intl.message(
-      'Open Wi-Fi settings',
-      name: 'openWifiSettings',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Connect to the Wi-Fi you usually use`
-  String get connectToTheWifiYouUsuallyUse {
-    return Intl.message(
-      'Connect to the Wi-Fi you usually use',
-      name: 'connectToTheWifiYouUsuallyUse',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Return to the app and tap Ready button`
-  String get returnToTheAppAndTapReadyButton {
-    return Intl.message(
-      'Return to the app and tap Ready button',
-      name: 'returnToTheAppAndTapReadyButton',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Please follow the next steps to reconnect\nyour phone to your regular Wi-Fi`
-  String get pleaseFollowTheNextStepsToReconnectnyourPhoneToYour {
-    return Intl.message(
-      'Please follow the next steps to reconnect\nyour phone to your regular Wi-Fi',
-      name: 'pleaseFollowTheNextStepsToReconnectnyourPhoneToYour',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Push notifications are not configured.\nPlease contact your system administrator.`
   String
   get pushNotificationsAreNotConfiguredpleaseContactYourSystemAdministrator {
@@ -1957,10 +1377,10 @@ class S {
     );
   }
 
-  /// `Firebase is not configured.\n Please refer to the official Firebase documentation for\n guidance on how to do so.`
+  /// `Push notifications are not set up.`
   String get firebaseIsNotConfiguredPleaseReferToTheOfficialFirebase {
     return Intl.message(
-      'Firebase is not configured.\n Please refer to the official Firebase documentation for\n guidance on how to do so.',
+      'Push notifications are not set up.',
       name: 'firebaseIsNotConfiguredPleaseReferToTheOfficialFirebase',
       desc: '',
       args: [],
@@ -1997,136 +1417,6 @@ class S {
     return Intl.message(
       'No dashboards found',
       name: 'noDashboardsFound',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Open app settings`
-  String get openAppSettings {
-    return Intl.message(
-      'Open app settings',
-      name: 'openAppSettings',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Connecting to device`
-  String get connectingToDevice {
-    return Intl.message(
-      'Connecting to device',
-      name: 'connectingToDevice',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Connect to device`
-  String get connectToDevice {
-    return Intl.message(
-      'Connect to device',
-      name: 'connectToDevice',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Select Wi-Fi network`
-  String get selectWifiNetwork {
-    return Intl.message(
-      'Select Wi-Fi network',
-      name: 'selectWifiNetwork',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Device provisioning`
-  String get deviceProvisioning {
-    return Intl.message(
-      'Device provisioning',
-      name: 'deviceProvisioning',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Permissions`
-  String get permissions {
-    return Intl.message('Permissions', name: 'permissions', desc: '', args: []);
-  }
-
-  /// `Unable connect to device`
-  String get unableConnectToDevice {
-    return Intl.message(
-      'Unable connect to device',
-      name: 'unableConnectToDevice',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Device not able to find Wi-Fi nearby`
-  String get deviceNotAbleToFindWifiNearby {
-    return Intl.message(
-      'Device not able to find Wi-Fi nearby',
-      name: 'deviceNotAbleToFindWifiNearby',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Connection to the {name} Wi-Fi network failed.\nPlease ensure that your phone is connected to the device Wi-Fi network and that Local Network access is enabled for this app in your device settings.`
-  String connectionToTheWifiNetworkFailednpleaseEnsureThatYour(Object name) {
-    return Intl.message(
-      'Connection to the $name Wi-Fi network failed.\nPlease ensure that your phone is connected to the device Wi-Fi network and that Local Network access is enabled for this app in your device settings.',
-      name: 'connectionToTheWifiNetworkFailednpleaseEnsureThatYour',
-      desc: '',
-      args: [name],
-    );
-  }
-
-  /// `Unable connect to Wi-Fi because networks wasn't found by device {name}`
-  String unableConnectToWifiBecauseNetworksWasntFoundByDevice(Object name) {
-    return Intl.message(
-      'Unable connect to Wi-Fi because networks wasn\'t found by device $name',
-      name: 'unableConnectToWifiBecauseNetworksWasntFoundByDevice',
-      desc: '',
-      args: [name],
-    );
-  }
-
-  /// `Please follow the next steps to connect your phone to device`
-  String get pleaseFollowTheNextStepsToConnectYourPhoneTo {
-    return Intl.message(
-      'Please follow the next steps to connect your phone to device',
-      name: 'pleaseFollowTheNextStepsToConnectYourPhoneTo',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Connect to Wi-Fi similar to {wifiName}`
-  String connectToWifiSimilarToWifiname(Object wifiName) {
-    return Intl.message(
-      'Connect to Wi-Fi similar to $wifiName',
-      name: 'connectToWifiSimilarToWifiname',
-      desc: '',
-      args: [wifiName],
-    );
-  }
-
-  /// `Ready`
-  String get ready {
-    return Intl.message('Ready', name: 'ready', desc: '', args: []);
-  }
-
-  /// `Exit device provisioning`
-  String get exitDeviceProvisioning {
-    return Intl.message(
-      'Exit device provisioning',
-      name: 'exitDeviceProvisioning',
       desc: '',
       args: [],
     );
@@ -2736,10 +2026,10 @@ class S {
     );
   }
 
-  /// `Error occured: {e}`
+  /// `Error occurred: {e}`
   String errorOccured(Object e) {
     return Intl.message(
-      'Error occured: $e',
+      'Error occurred: $e',
       name: 'errorOccured',
       desc: '',
       args: [e],
@@ -2841,10 +2131,10 @@ class S {
     );
   }
 
-  /// `Phone Number in E.164 format, ex. +1201550123`
+  /// `Phone number in E.164 format, ex. +919876543210`
   String get phoneNumberHelperText {
     return Intl.message(
-      'Phone Number in E.164 format, ex. +1201550123',
+      'Phone number in E.164 format, ex. +919876543210',
       name: 'phoneNumberHelperText',
       desc: '',
       args: [],
@@ -2946,10 +2236,10 @@ class S {
     );
   }
 
-  /// `The next time you log in, you will be able to use backup codes to pass two factor authentification`
+  /// `The next time you log in, you will be able to use backup codes to pass two-factor authentication`
   String get backupCodeSetupSuccessDescription {
     return Intl.message(
-      'The next time you log in, you will be able to use backup codes to pass two factor authentification',
+      'The next time you log in, you will be able to use backup codes to pass two-factor authentication',
       name: 'backupCodeSetupSuccessDescription',
       desc: '',
       args: [],
@@ -3128,10 +2418,10 @@ class S {
     );
   }
 
-  /// `Can\'t delete user account`
+  /// `Can't delete user account`
   String get cantDeleteUserAccount {
     return Intl.message(
-      'Can\\\'t delete user account',
+      'Can\'t delete user account',
       name: 'cantDeleteUserAccount',
       desc: '',
       args: [],
@@ -3333,6 +2623,258 @@ class S {
       args: [count],
     );
   }
+
+  /// `Open-source licences`
+  String get openSourceLicenses {
+    return Intl.message(
+      'Open-source licences',
+      name: 'openSourceLicenses',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Version {version}`
+  String appVersion(Object version) {
+    return Intl.message(
+      'Version $version',
+      name: 'appVersion',
+      desc: '',
+      args: [version],
+    );
+  }
+
+  /// `Assigned to me`
+  String get assignedToMe {
+    return Intl.message(
+      'Assigned to me',
+      name: 'assignedToMe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Asset details`
+  String get assetDetails {
+    return Intl.message(
+      'Asset details',
+      name: 'assetDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Customer details`
+  String get customerDetails {
+    return Intl.message(
+      'Customer details',
+      name: 'customerDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tenant details`
+  String get tenantDetails {
+    return Intl.message(
+      'Tenant details',
+      name: 'tenantDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select method`
+  String get selectMethod {
+    return Intl.message(
+      'Select method',
+      name: 'selectMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set up verification method`
+  String get setUpVerificationMethod {
+    return Intl.message(
+      'Set up verification method',
+      name: 'setUpVerificationMethod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Get backup code`
+  String get getBackupCode {
+    return Intl.message(
+      'Get backup code',
+      name: 'getBackupCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enable {name}`
+  String enableProvider(Object name) {
+    return Intl.message(
+      'Enable $name',
+      name: 'enableProvider',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Download (txt)`
+  String get downloadTxt {
+    return Intl.message(
+      'Download (txt)',
+      name: 'downloadTxt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Print out the codes so you have them handy when you need to use them to log in to your account. You can use each backup code once.`
+  String get backupCodesPrint {
+    return Intl.message(
+      'Print out the codes so you have them handy when you need to use them to log in to your account. You can use each backup code once.',
+      name: 'backupCodesPrint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Once you leave this page, these codes cannot be shown again. Store them safely using the options above.`
+  String get backupCodesOnce {
+    return Intl.message(
+      'Once you leave this page, these codes cannot be shown again. Store them safely using the options above.',
+      name: 'backupCodesOnce',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unexpected error`
+  String get unexpectedError {
+    return Intl.message(
+      'Unexpected error',
+      name: 'unexpectedError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Created`
+  String get created {
+    return Intl.message('Created', name: 'created', desc: '', args: []);
+  }
+
+  /// `{count, plural, =1{1 thing needs a look} other{{count} things need a look}}`
+  String homeAttention(int count) {
+    return Intl.plural(
+      count,
+      one: '1 thing needs a look',
+      other: '$count things need a look',
+      name: 'homeAttention',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Everything is running`
+  String get homeClear {
+    return Intl.message(
+      'Everything is running',
+      name: 'homeClear',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ready for your first device`
+  String get homeNew {
+    return Intl.message(
+      'Ready for your first device',
+      name: 'homeNew',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{reporting} of {total} devices are sending data`
+  String homeReporting(int reporting, int total) {
+    return Intl.message(
+      '$reporting of $total devices are sending data',
+      name: 'homeReporting',
+      desc: '',
+      args: [reporting, total],
+    );
+  }
+
+  /// `Look at these first`
+  String get homeQueue {
+    return Intl.message(
+      'Look at these first',
+      name: 'homeQueue',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nothing is waiting for you.`
+  String get homeQueueEmpty {
+    return Intl.message(
+      'Nothing is waiting for you.',
+      name: 'homeQueueEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not sending data`
+  String get homeNoData {
+    return Intl.message(
+      'Not sending data',
+      name: 'homeNoData',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All alarms`
+  String get homeAllAlarms {
+    return Intl.message(
+      'All alarms',
+      name: 'homeAllAlarms',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your screens`
+  String get homeScreens {
+    return Intl.message(
+      'Your screens',
+      name: 'homeScreens',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All dashboards`
+  String get homeAllScreens {
+    return Intl.message(
+      'All dashboards',
+      name: 'homeAllScreens',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Device name`
+  String get deviceName {
+    return Intl.message('Device name', name: 'deviceName', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
@@ -3340,19 +2882,8 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
 
   List<Locale> get supportedLocales {
     return const <Locale>[
-      Locale.fromSubtags(languageCode: 'en'),
-      Locale.fromSubtags(languageCode: 'ar'),
-      Locale.fromSubtags(languageCode: 'da', countryCode: 'DK'),
-      Locale.fromSubtags(languageCode: 'de', countryCode: 'DE'),
-      Locale.fromSubtags(languageCode: 'el', countryCode: 'GR'),
-      Locale.fromSubtags(languageCode: 'es', countryCode: 'ES'),
-      Locale.fromSubtags(languageCode: 'fr', countryCode: 'FR'),
-      Locale.fromSubtags(languageCode: 'it', countryCode: 'IT'),
-      Locale.fromSubtags(languageCode: 'nl', countryCode: 'NL'),
-      Locale.fromSubtags(languageCode: 'no', countryCode: 'NO'),
-      Locale.fromSubtags(languageCode: 'vi', countryCode: 'VN'),
-      Locale.fromSubtags(languageCode: 'zh', countryCode: 'CN'),
-      Locale.fromSubtags(languageCode: 'zh', countryCode: 'TW'),
+      Locale.fromSubtags(languageCode: 'en', countryCode: 'US'),
+      Locale.fromSubtags(languageCode: 'ta', countryCode: 'IN'),
     ];
   }
 

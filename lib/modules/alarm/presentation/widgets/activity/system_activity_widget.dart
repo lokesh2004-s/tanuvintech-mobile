@@ -1,4 +1,6 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
 import 'package:timeago/timeago.dart' as timeago;
@@ -20,13 +22,13 @@ class SystemActivityWidget extends StatelessWidget {
         Text(
           timeago.format(DateTime.now().subtract(diff)),
           style: TbTextStyles.labelMedium.copyWith(
-            color: Colors.black.withValues(alpha: .38),
+            color: const Color(0xFF62667A),
           ),
         ),
         Text(
           (activity.comment as AlarmCommentJsonNode).text,
           style: TbTextStyles.bodyLarge.copyWith(
-            color: Colors.black.withValues(alpha: .54),
+            color: AppColors.textTertiary,
           ),
         ),
       ],

@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: title, cards, the whole page scrolls.
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
@@ -14,7 +15,9 @@ import 'package:thingsboard_app/modules/main/providers/navigation_provider.dart'
 import 'package:thingsboard_app/modules/more/more_menu_item_widget.dart';
 import 'package:thingsboard_app/modules/more/profle_widget.dart';
 import 'package:thingsboard_app/modules/more/widgets/more_page_footer.dart';
+import 'package:thingsboard_app/tvt/ui/tvt_widgets.dart';
 import 'package:thingsboard_app/utils/services/notification_service.dart';
+import 'package:thingsboard_app/widgets/tb_app_bar.dart';
 
 class MorePage extends HookConsumerWidget {
   const MorePage({super.key});
@@ -34,56 +37,39 @@ class MorePage extends HookConsumerWidget {
       getIt<NotificationService>().updateNotificationsCount();
       return null;
     }, []);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return Scaffold(
+      appBar: TbAppBar(title: Text(S.of(context).more)),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
         children: [
-          Expanded(
+          TvtCard(
+            color: AppColors.cream,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: ProfileWidget(userDetails: userDetails, user: login.user),
+            ),
+          ),
+          const SizedBox(height: 16),
+          TvtCard(
             child: Column(
-              spacing: 20,
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ProfileWidget(userDetails: userDetails, user: login.user),
-                if(items.isNotEmpty)
-                ...[Divider(
-                  color: Colors.black.withValues(alpha: .05),
-                  thickness: 1,
-                  height: 0,
-                ),
-                Flexible(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children:
-                          items
-                              .map(
-                                (e) => MoreMenuItemWidget(
-                                  TbMainNavigationItem(
-                                    title: NavigationHelper.getLocalizedTitle(
-                                      context,
-                                      e.id,
-                                      e.path,
-                                      e.title,
-                                    ),
-                                    icon: e.icon,
-                                    path: e.path,
-                                    showAdditionalIcon: e.showNotificationBadge,
-                                  ),
-                                  onTap: () {
-                                    context.push(e.path);
-                                  },
-                                ),
-                              )
-                              .toList(),
+                for (final e in items) ...[
+                  MoreMenuItemWidget(
+                    TbMainNavigationItem(
+                      title: NavigationHelper.getLocalizedTitle(
+                        context,
+                        e.id,
+                        e.path,
+                        e.title,
+                      ),
+                      icon: e.icon,
+                      path: e.path,
+                      showAdditionalIcon: e.showNotificationBadge,
                     ),
+                    onTap: () => context.push(e.path),
                   ),
-                ),
-               ],
-                Divider(
-                  color: Colors.black.withValues(alpha: .05),
-                  thickness: 1,
-                  height: 0,
-                ),
+                  const Divider(height: 1),
+                ],
                 MoreMenuItemWidget(
                   TbMainNavigationItem(
                     title: S.of(context).logout,
@@ -92,13 +78,12 @@ class MorePage extends HookConsumerWidget {
                   ),
                   showTrailing: false,
                   color: AppColors.textError,
-                  onTap: () async  {
-                 await    ref.read(loginProvider.notifier).logout();
-                  },
+                  onTap: () => ref.read(loginProvider.notifier).logout(),
                 ),
               ],
             ),
           ),
+          const SizedBox(height: 16),
           const MorePageFooter(),
         ],
       ),

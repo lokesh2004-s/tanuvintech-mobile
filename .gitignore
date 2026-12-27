@@ -48,3 +48,10 @@ app_constants.json
 # FVM Version Cache
 .fvm/
 WARP.md
+
+# Tanuvintech: signing key and the real server settings stay out of git
+*.jks
+*.keystore
+key.properties
+config/production.json
+config/phone.json

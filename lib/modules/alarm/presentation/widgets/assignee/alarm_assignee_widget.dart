@@ -1,5 +1,7 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/bloc/assignee/bloc.dart';
@@ -41,8 +43,8 @@ class AlarmAssigneeFilterWidget extends StatelessWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: 38),
           decoration: BoxDecoration(
-            border: Border.all(color: Colors.black.withValues(alpha: 0.12)),
-            borderRadius: BorderRadius.circular(4),
+            border: Border.all(color: AppColors.bordersLight),
+            borderRadius: BorderRadius.circular(20),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: BlocBuilder<AssigneeBloc, AssigneeState>(
@@ -53,7 +55,7 @@ class AlarmAssigneeFilterWidget extends StatelessWidget {
                     children: [
                       Icon(
                         Icons.account_circle,
-                        color: Colors.black.withValues(alpha: 0.38),
+                        color: AppColors.textTertiary,
                       ),
                       const SizedBox(width: 8),
                       Text(
@@ -61,7 +63,7 @@ class AlarmAssigneeFilterWidget extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w400,
-                          color: Colors.black.withValues(alpha: 0.38),
+                          color: AppColors.textTertiary,
                         ),
                       ),
                     ],
@@ -85,9 +87,9 @@ class AlarmAssigneeFilterWidget extends StatelessWidget {
                   return UserInfoWidget(
                     avatar: Icon(
                       Icons.account_circle,
-                      color: Colors.black.withValues(alpha: 0.38),
+                      color: AppColors.textTertiary,
                     ),
-                    name: 'Assigned to me',
+                    name: S.of(context).assignedToMe,
                     id: '',
                   );
               }

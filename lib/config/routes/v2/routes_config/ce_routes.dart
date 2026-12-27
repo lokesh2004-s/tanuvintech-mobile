@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: no device provisioning and QR sign-in routes.
 // ignore_for_file: unused_import
 
 import 'package:collection/collection.dart';
@@ -12,12 +13,10 @@ import 'package:thingsboard_app/config/routes/v2/routes_config/routes/audit_log_
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/customer_routes.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/dashboard_routes.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/device_routes.dart';
-import 'package:thingsboard_app/config/routes/v2/routes_config/routes/esp_provisioning_routes.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/home_routes.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/login_routes.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/main_routes.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/more_routes.dart';
-import 'package:thingsboard_app/config/routes/v2/routes_config/routes/noauth_routes.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/notification_routes.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/profile_routes.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/root_routes.dart';
@@ -38,7 +37,6 @@ List<RouteBase> getRoutes() {
       routes: [
         ...getMainRoutes(),
         ...loginRoutes,
-        ...noAuthRoutes,
         ...versionRoutes,
         ...tenantRoutes,
         ...uiUtilsRoutes,

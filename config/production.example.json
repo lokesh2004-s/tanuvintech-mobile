@@ -1,0 +1,6 @@
+{
+  "thingsboardApiEndpoint": "https://iot.example.com",
+  "thingsboardOAuth2CallbackUrlScheme": "com.tanuvintech.app.auth",
+  "privacyPolicyUrl": "https://example.com/privacy",
+  "termsOfUseUrl": "https://example.com/terms"
+}

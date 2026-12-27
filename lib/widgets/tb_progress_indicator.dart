@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: Tanuvintech spinner.
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -58,7 +59,7 @@ class _TbProgressIndicatorState extends State<TbProgressIndicator>
     return Stack(
       children: [
         SvgPicture.asset(
-          ThingsboardImage.thingsboardCenter,
+          ThingsboardImage.spinnerCenter,
           height: widget.size,
           width: widget.size,
           colorFilter: ColorFilter.mode(
@@ -69,7 +70,7 @@ class _TbProgressIndicatorState extends State<TbProgressIndicator>
         AnimatedBuilder(
           animation: _rotation,
           child: SvgPicture.asset(
-            ThingsboardImage.thingsboardOuter,
+            ThingsboardImage.spinnerOuter,
             height: widget.size,
             width: widget.size,
             colorFilter: ColorFilter.mode(

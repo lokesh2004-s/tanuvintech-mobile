@@ -1,0 +1,454 @@
+{
+  "@@locale": "en_US",
+  "appTitle": "Tanuvintech",
+  "home": "Home",
+  "devices": "{count, plural, =1{Device} other{Devices}}",
+  "@devices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "more": "More",
+  "customers": "Customers",
+  "assets": "Assets",
+  "tenants": "Tenants",
+  "auditLogs": "Audit Logs",
+  "noCustomersFound": "No customers found",
+  "noAssetsFound": "No assets found",
+  "noTenantsFound": "No tenants found",
+  "noDevicesFound": "No devices found",
+  "noAuditLogsFound": "No audit logs found",
+  "logout": "Log Out",
+  "login": "Log In",
+  "loginToYourAccount": "Login to your account",
+  "email": "Email",
+  "emailInvalidText": "Invalid email format.",
+  "password": "Password",
+  "passwordForgotText": "Forgot Password?",
+  "passwordReset": "Reset password",
+  "passwordResetText": "Enter the email associated with your account and we'll send an email with password reset link",
+  "requestPasswordReset": "Request password reset",
+  "or": "OR",
+  "no": "No",
+  "yes": "Yes",
+  "title": "Title",
+  "country": "Country",
+  "city": "City",
+  "stateOrProvince": "State / Province",
+  "postalCode": "Zip / Postal Code",
+  "address": "Address",
+  "address2": "Address 2",
+  "phone": "Phone",
+  "alarmClearTitle": "Clear Alarm",
+  "alarmClearText": "Are you sure you want to clear Alarm?",
+  "alarmAcknowledgeTitle": "Acknowledge Alarm",
+  "alarmAcknowledgeText": "Are you sure you want to acknowledge Alarm?",
+  "assetName": "Asset name",
+  "type": "Type",
+  "label": "Label",
+  "assignedToCustomer": "Assigned to customer",
+  "auditLogDetails": "Audit log details",
+  "entityType": "Entity Type",
+  "actionData": "Action data",
+  "failureDetails": "Failure details",
+  "allDevices": "All devices",
+  "active": "Active",
+  "inactive": "Inactive",
+  "systemAdministrator": "System Administrator",
+  "tenantAdministrator": "Tenant Administrator",
+  "customer": "Customer",
+  "changePassword": "Change Password",
+  "currentPasswordRequireText": "Current password is required.",
+  "currentPassword": "Current password",
+  "newPasswordRequireText": "New password is required.",
+  "newPassword": "New password",
+  "newPassword2RequireText": "New password again is required.",
+  "newPassword2": "Confirm new password",
+  "passwordErrorNotification": "Entered passwords must be same!",
+  "profileSuccessNotification": "Profile successfully updated",
+  "passwordSuccessNotification": "Password successfully changed",
+  "notImplemented": "Not implemented!",
+  "listIsEmptyText": "The list is currently empty.",
+  "tryAgain": "Try again",
+  "verifyYourIdentity": "Verify your identity",
+  "resendCode": "Resend code",
+  "resendCodeWait": "Resend code in {time,plural, =1{1 second}other{{time} seconds}}",
+  "totpAuthDescription": "Please enter the security code from your authenticator app.",
+  "smsAuthDescription": "A security code has been sent to your phone at {contact}.",
+  "emailAuthDescription": "A security code has been sent to your email address at {contact}.",
+  "backupCodeAuthDescription": "Please enter one of your backup codes.",
+  "verificationCodeInvalid": "Invalid verification code format",
+  "toptAuthPlaceholder": "Code",
+  "smsAuthPlaceholder": "SMS code",
+  "emailAuthPlaceholder": "Email code",
+  "backupCodeAuthPlaceholder": "Backup code",
+  "verificationCodeManyRequest": "Too many requests check verification code",
+  "tryAnotherWay": "Try another way",
+  "selectWayToVerify": "Select a way to verify",
+  "mfaProviderTopt": "Authenticator app",
+  "mfaProviderSms": "SMS",
+  "mfaProviderEmail": "Email",
+  "mfaProviderBackupCode": "Backup code",
+  "newUserText": "New User?",
+  "createAccount": "Create Account",
+  "emailVerificationSentText": "An email with verification details was sent to the specified email address ",
+  "resend": "Resend",
+  "privacyPolicy": "Privacy Policy",
+  "cancel": "Cancel",
+  "termsOfUse": "Terms of Use",
+  "firstName": "First name",
+  "lastName": "Last name",
+  "assignee": "Assignee",
+  "alarmTypes": "Alarm types",
+  "details": "Details",
+  "status": "Status",
+  "severity": "Severity",
+  "originator": "Originator",
+  "startTime": "Start time",
+  "duration": "Duration",
+  "days": "days",
+  "hours": "hours",
+  "minutes": "minutes",
+  "seconds": "seconds",
+  "viewDashboard": "View Dashboard",
+  "activity": "Activity",
+  "addCommentMessage": "Add a comment...",
+  "clear": "Clear",
+  "acknowledge": "Acknowledge",
+  "edit": "Edit",
+  "editProfile": "Edit profile",
+  "delete": "Delete",
+  "edited": "Edited",
+  "deleteComment": "Delete comment",
+  "areYouSure": "Are you sure?",
+  "noResultsFound": "No results found",
+  "tryRefiningYourQuery": "Please try refining your query",
+  "failedToLoadTheList": "Failed to load the list",
+  "tryRefreshing": "Please try refreshing",
+  "refresh": "Refresh",
+  "users": "Users",
+  "unassigned": "Unassigned",
+  "failedToLoadAlarmDetails": "Failed to load alarm details",
+  "somethingWentWrong": "Something Went Wrong",
+  "deviceList": "Device list",
+  "dashboards": "{count, plural, =1{Dashboard} other{Dashboards}}",
+  "@dashboards": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateRequired": "Update required",
+  "updateTo": "Update to {version}",
+  "next": "Next",
+  "scanACode": "Scan a code",
+  "allowAccess": "Allow access",
+  "toggleCamera": "Toggle camera",
+  "toggleFlash": "Toggle flash",
+  "unableToUseCamera": "Unable to use camera",
+  "openSettingsAndGrantAccessToCameraToContinue": "Open settings and grant access to camera to continue",
+  "notFound": "Not Found",
+  "routeNotDefined": "Route not defined: {name}",
+  "loginWith": "Login with",
+  "scanQrCode": "Scan QR code",
+  "searchResults": "Search results",
+  "viewAll": "View all",
+  "requestedEntityDoesNotExists": "Requested entity does not exists.",
+  "noAlarmsFound": "No alarms found",
+  "filters": "Filters",
+  "alarmStatusList": "Alarm status list",
+  "alarmSeverityList": "Alarm severity list",
+  "cleared": "Cleared",
+  "acknowledged": "Acknowledged",
+  "unacknowledged": "Unacknowledged",
+  "critical": "Critical",
+  "major": "Major",
+  "minor": "Minor",
+  "warning": "Warning",
+  "indeterminate": "Indeterminate",
+  "searchUsers": "{count, plural, =1{Search user} other{Search users}}",
+  "@searchUsers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reset": "Reset",
+  "update": "Update",
+  "alarmTypeList": "Alarm type list",
+  "anyType": "Any type",
+  "plusAlarmType": "+ Alarm type",
+  "all": "All",
+  "unread": "Unread",
+  "close": "Close",
+  "fatalError": "Fatal error",
+  "unknownError": "Unknown error.",
+  "fatalApplicationErrorOccurred": "Fatal application error occurred:",
+  "connectionError": "Connection error",
+  "failedToConnectToServer": "Failed to connect to server",
+  "retry": "Retry",
+  "mobileDashboardShouldBeConfiguredInDeviceProfile": "Mobile dashboard should be configured in device profile!",
+  "pushNotificationsAreNotConfiguredpleaseContactYourSystemAdministrator": "Push notifications are not configured.\nPlease contact your system administrator.",
+  "firebaseIsNotConfiguredPleaseReferToTheOfficialFirebase": "Push notifications are not set up.",
+  "markAllAsRead": "Mark all as read",
+  "profile": "Profile",
+  "cantLaunchUrlLink": "Can't launch url: {link}",
+  "@cantLaunchUrlLink": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "noDashboardsFound": "No dashboards found",
+  "noNotificationsFound": "No notifications found",
+  "markAsRead": "Mark as read",
+  "url": "Url",
+  "pleaseScanQrCodeOnYourDevice": "Please scan QR code on your device",
+  "search": "Search",
+  "tenant": "Tenant",
+  "tenantProfile": "Tenant profile",
+  "user": "User",
+  "asset": "Asset",
+  "deviceProfile": "Device profile",
+  "assetProfile": "Asset profile",
+  "alarms": "{count, plural, =1{Alarm} other{Alarms}}",
+  "@alarms": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleChain": "Rule chain",
+  "ruleNode": "Rule node",
+  "edge": "Edge",
+  "entityView": "Entity view",
+  "widgetsBundle": "Widgets bundle",
+  "widgetType": "Widget type",
+  "apiUsageState": "API Usage State",
+  "tbResource": "Resource",
+  "otaPackage": "OTA package",
+  "rpc": "RPC",
+  "queue": "Queue",
+  "notificationTarget": "Notification target",
+  "notificationTemplate": "Notification template",
+  "notificationRequest": "Notification request",
+  "notifications": "{count, plural, =1{Notification} other{Notifications}}",
+  "@notifications": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationRule": "Notification rule",
+  "actionStatusSuccess": "Success",
+  "actionStatusFailure": "Failure",
+  "actionTypeAdded": "Added",
+  "actionTypeDeleted": "Deleted",
+  "actionTypeUpdated": "Updated",
+  "actionTypeAttributesUpdated": "Attributes Updated",
+  "actionTypeAttributesDeleted": "Attributes Deleted",
+  "actionTypeRpcCall": "RPC Call",
+  "actionTypeCredentialsUpdated": "Credentials Updated",
+  "actionTypeAssignedToCustomer": "Assigned to Customer",
+  "actionTypeUnassignedFromCustomer": "Unassigned from Customer",
+  "actionTypeActivated": "Activated",
+  "actionTypeSuspended": "Suspended",
+  "actionTypeCredentialsRead": "Credentials read",
+  "actionTypeAttributesRead": "Attributes read",
+  "actionTypeRelationAddOrUpdate": "Relation updated",
+  "actionTypeRelationDeleted": "Relation deleted",
+  "actionTypeRelationsDeleted": "All relation deleted",
+  "actionTypeAlarmAck": "Acknowledged",
+  "actionTypeAlarmClear": "Cleared",
+  "actionTypeAlarmDelete": "Alarm Deleted",
+  "actionTypeAlarmAssigned": "Alarm Assigned",
+  "actionTypeAlarmUnassigned": "Alarm Unassigned",
+  "actionTypeLogin": "Login",
+  "actionTypeLogout": "Logout",
+  "actionTypeLockout": "Lockout",
+  "actionTypeAssignedFromTenant": "Assigned from Tenant",
+  "actionTypeAssignedToTenant": "Assigned to Tenant",
+  "actionTypeProvisionSuccess": "Device provisioned",
+  "actionTypeProvisionFailure": "Device provisioning was failed",
+  "actionTypeTimeseriesUpdated": "Telemetry updated",
+  "actionTypeTimeseriesDeleted": "Telemetry deleted",
+  "actionTypeAssignedToEdge": "Assigned to Edge",
+  "actionTypeUnassignedFromEdge": "Unassigned from Edge",
+  "actionTypeAddedComment": "Added Comment",
+  "actionTypeUpdatedComment": "Updated Comment",
+  "actionTypeDeletedComment": "Deleted Comment",
+  "actionTypeSmsSent": "SMS Sent",
+  "isRequiredText": "is required.",
+  "no2faProvidersFound": "No 2FA providers found",
+  "pleaseContactYourSystemAdministrator": "Please contact your system administrator",
+  "errorOccured": "Error occurred: {e}",
+  "unsavedChanges": "Unsaved changes",
+  "youHaveUnsavedChangesAreYouSureYouWantTo": "You have unsaved changes. Are you sure you want to leave this page?",
+  "deleteAccount": "Delete account",
+  "accountDeletionDialogBody": "Are you sure? You are going to delete your {authority} account.",
+  "language": "Language",
+  "metricUnitSystem": "Metric",
+  "imperialUnitSystem": "Imperial",
+  "hybridUnitSystem": "Hybrid",
+  "autoUnitSystem": "Auto",
+  "unitSystem": "Unit system",
+  "selectCountry": "Select country",
+  "hideHomeDashboardToolbar": "Hide home dashboard toolbar",
+  "phoneNumberHelperText": "Phone number in E.164 format, ex. +919876543210",
+  "homeDashboard": "Home dashboard",
+  "security": "Security",
+  "twofactorAuthentication": "Two-factor authentication",
+  "verificationRequired": "Verification required",
+  "twofactorAuthenticationIsRequired": "Two-factor authentication is required",
+  "setUpAVerificationMethodToContinueWithYourLogin": "Set up a verification method to continue with your login",
+  "setUpAVerificationMethod": "Set up a verification method",
+  "totpSetupSuccessDescription": "The next time you log in, you will need to provide a two-factor authentication code",
+  "smsSetupSuccessDescription": "The next time you log in, you will be prompted to enter the security code that will be sent to the phone number",
+  "emailSetupSuccessDescription": "The next time you log in, you will be prompted to enter the security code that will be sent to your email address",
+  "backupCodeSetupSuccessDescription": "The next time you log in, you will be able to use backup codes to pass two-factor authentication",
+  "loginToApp": "Login to app",
+  "goBack": "Go back",
+  "done": "Done",
+  "thisWillMakeYourAccountLessSecure": "This will make your account less secure",
+  "areYouSureYouWantToDeactivate": "Are you sure you want to deactivate {providerName}?",
+  "yesDeactivate": "Yes, deactivate",
+  "enterAnEmailToUseAsYourAuthenticator": "Enter an email to use as your authenticator.",
+  "enterAPhoneNumberToUseAsYourAuthenticator": "Enter a phone number to use as your authenticator",
+  "sendCode": "Send code",
+  "errorSendingCode": "Error sending code: {error}",
+  "@errorSendingCode": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "copy": "Copy",
+  "copiedToClipboard": "Copied to clipboard",
+  "enter6digitsKeyFromYourAppHere": "Enter 6-digits key from your app here:",
+  "digitsCode": "{count}-{count, plural, =1{digit} other{digits}} code",
+  "@digitsCode": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "copy32digitsKeyToYourAuthenticationAppOrScanQrcode": "Copy 32-digits key to your authentication app or scan QR-code below",
+  "applyChanges": "Apply changes",
+  "discardChanges": "Discard changes",
+  "yesDiscard": "Yes, discard",
+  "thisActionCannotBeUndone": "This action cannot be undone",
+  "twofactorAuthenticationProtectsYourAccountFromUnauthorizedAccessAllYou": "Two-factor authentication protects your account from unauthorized access. All you have to do is enter a security code when you log in.",
+  "cantDeleteUserAccount": "Can't delete user account",
+  "calculatedField": "Calculated field",
+  "apiKey": "Api key",
+  "aiModel": "Ai model",
+  "adminSettings": "Admin settings",
+  "job": "Job",
+  "mobileAppBundle": "Mobile app bundle",
+  "mobileApp": "Mobile app",
+  "domain": "Domain",
+  "oauth2Client": "Oauth2 client",
+  "queueStats": "Queue stats",
+  "phoneIsRequired": "Phone is required",
+  "phoneIsInvalid": "Phone is invalid",
+  "addVerificationMethod": "Add verification method",
+  "areYouSureYouWantToExit": "Are you sure you want to exit?",
+  "confirmToCloseTheApp": "Confirm to close the app",
+  "imageSavedToGallery": "Saved to platform 'Image gallery'",
+  "failedToSaveImage": "Failed to save image",
+  "nSelected": "{count} selected",
+  "@nSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectAll": "Select all loaded",
+  "failedToPerformOperation": "{count, plural, =1{1 operation failed} other{{count} operations failed}}",
+  "@failedToPerformOperation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteSelectedNotifications": "{count, plural, =1{Delete 1 notification?} other{Delete {count} notifications?}}",
+  "@deleteSelectedNotifications": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "markSelectedNotificationsAsRead": "{count, plural, =1{Mark 1 notification as read?} other{Mark {count} notifications as read?}}",
+  "@markSelectedNotificationsAsRead": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openSourceLicenses": "Open-source licences",
+  "appVersion": "Version {version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {}
+    }
+  },
+  "assignedToMe": "Assigned to me",
+  "assetDetails": "Asset details",
+  "customerDetails": "Customer details",
+  "tenantDetails": "Tenant details",
+  "selectMethod": "Select method",
+  "setUpVerificationMethod": "Set up verification method",
+  "getBackupCode": "Get backup code",
+  "enableProvider": "Enable {name}",
+  "@enableProvider": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "downloadTxt": "Download (txt)",
+  "backupCodesPrint": "Print out the codes so you have them handy when you need to use them to log in to your account. You can use each backup code once.",
+  "backupCodesOnce": "Once you leave this page, these codes cannot be shown again. Store them safely using the options above.",
+  "unexpectedError": "Unexpected error",
+  "created": "Created",
+  "homeAttention": "{count, plural, =1{1 thing needs a look} other{{count} things need a look}}",
+  "@homeAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeClear": "Everything is running",
+  "homeNew": "Ready for your first device",
+  "homeReporting": "{reporting} of {total} devices are sending data",
+  "@homeReporting": {
+    "placeholders": {
+      "reporting": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeQueue": "Look at these first",
+  "homeQueueEmpty": "Nothing is waiting for you.",
+  "homeNoData": "Not sending data",
+  "homeAllAlarms": "All alarms",
+  "homeScreens": "Your screens",
+  "homeAllScreens": "All dashboards",
+  "deviceName": "Device name"
+}

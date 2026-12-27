@@ -1,10 +1,10 @@
+// Modified by Tanuvintech: own alarm card.
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:thingsboard_app/config/routes/router.dart';
-import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
-import 'package:thingsboard_app/locator.dart';
+import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/modules/alarm/alarms_base.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
+import 'package:thingsboard_app/tvt/ui/tvt_widgets.dart';
 import 'package:thingsboard_app/utils/translation_utils.dart';
 
 class AlarmCard extends StatefulWidget {
@@ -16,143 +16,28 @@ class AlarmCard extends StatefulWidget {
 }
 
 class _AlarmCardState extends State<AlarmCard> {
-  final entityDateFormat = DateFormat('yyyy-MM-dd');
+  final entityDateFormat = DateFormat('yyyy-MM-dd HH:mm');
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(4),
-          bottomLeft: Radius.circular(4),
-        ),
-        border: Border(
-          left: BorderSide(color: widget.alarm.severity.toColor(), width: 4),
-        ),
+    final alarm = widget.alarm;
+    return TvtCardContent(
+      title: alarm.type,
+      trailing: TvtPill(
+        alarm.severity.getTranslatedAlarmSeverity(context),
+        alarm.severity.toColor(),
       ),
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Row(
-        children: [
-          Flexible(
-            fit: FlexFit.tight,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Row(
-                    children: [
-                      Flexible(
-                        fit: FlexFit.tight,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Flexible(
-                                  fit: FlexFit.tight,
-                                  child: Text(
-                                    widget.alarm.type,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TbTextStyles.labelLarge,
-                                  ),
-                                ),
-                                const SizedBox(width: 5),
-                                Text(
-                                  entityDateFormat.format(
-                                    DateTime.fromMillisecondsSinceEpoch(
-                                      widget.alarm.createdTime!,
-                                    ),
-                                  ),
-                                  style: TbTextStyles.bodyMedium.copyWith(
-                                    color: Colors.black.withValues(alpha: .54),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Flexible(
-                                  fit: FlexFit.tight,
-                                  child: Text(
-                                    widget.alarm.originatorName != null
-                                        ? widget.alarm.originatorName!
-                                        : '',
-                                    style: TbTextStyles.bodyMedium.copyWith(
-                                      color: Colors.black.withValues(
-                                        alpha: .54,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 5),
-                                Text(
-                                  widget.alarm.severity
-                                      .getTranslatedAlarmSeverity(context),
-                                  style: TbTextStyles.labelMedium.copyWith(
-                                    color: widget.alarm.severity.toColor(),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Divider(
-                  height: 24,
-                  thickness: 1,
-                  color: Colors.black.withValues(alpha: .05),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Row(
-                    children: [
-                      Flexible(
-                        fit: FlexFit.tight,
-                        child: Text(
-                          widget.alarm.status?.getTranslatedAlarmStatus(
-                                context,
-                              ) ??
-                              '',
-                          style: TbTextStyles.bodyMedium.copyWith(
-                            color: Colors.black.withValues(alpha: .76),
-                          ),
-                        ),
-                      ),
-                      CircleAvatar(
-                        radius: 16,
-                        backgroundColor: Theme.of(
-                          context,
-                        ).primaryColor.withValues(alpha: .06),
-                        child: IconButton(
-                          icon: Icon(
-                            Icons.more_vert,
-                            size: 18,
-                            color: Theme.of(context).primaryColor,
-                          ),
-                          padding: const EdgeInsets.all(7.0),
-                          onPressed:
-                              () => getIt<ThingsboardAppRouter>().navigateTo(
-                                // translate-me-ignore-next-line
-                                '/alarms/alarmDetails/${widget.alarm.id?.id}',
-                              ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+      values: [
+        (S.of(context).originator, alarm.originatorName),
+        (
+          S.of(context).startTime,
+          entityDateFormat.format(
+            DateTime.fromMillisecondsSinceEpoch(alarm.createdTime!),
           ),
-        ],
-      ),
+        ),
+        (S.of(context).status, alarm.status.getTranslatedAlarmStatus(context)),
+      ],
+      opens: true,
     );
   }
 }

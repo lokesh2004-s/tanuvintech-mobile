@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: translated texts.
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -158,11 +159,11 @@ class TwoFactorAuthSetup extends HookConsumerWidget {
     TwoFaProviderType provider,
   ) {
     if (provider == TwoFaProviderType.BACKUP_CODE) {
-      return 'Get backup code';
+      return S.of(context).getBackupCode;
     }
     final providerName = data.nameFunction(context).toLowerCase();
     final suffix = provider == TwoFaProviderType.TOTP ? '' : 'authenticator';
-    return 'Enable $providerName $suffix'.trim();
+    return S.of(context).enableProvider('$providerName $suffix'.trim());
   }
 
   void _onMfaConfigured(

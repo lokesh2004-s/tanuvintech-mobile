@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: the exit question is translated; own menu bar.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -11,7 +12,7 @@ import 'package:thingsboard_app/modules/main/model/navigation_type.dart';
 import 'package:thingsboard_app/modules/main/providers/navigation_helper.dart';
 import 'package:thingsboard_app/modules/main/providers/navigation_provider.dart';
 import 'package:thingsboard_app/modules/main/widgets/navigation_badge_widget.dart';
-import 'package:thingsboard_app/modules/main/widgets/tb_navigation_bar_widget.dart';
+import 'package:thingsboard_app/tvt/ui/tvt_nav_bar.dart';
 import 'package:thingsboard_app/utils/services/notification_service.dart';
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 
@@ -60,8 +61,8 @@ class NavigationPage extends HookConsumerWidget {
           final confirm = await getIt<IOverlayService>().showConfirmDialog(
             content:
                 (_) => DialogContent(
-                  title: 'Are you sure you want te exit?',
-                  message: 'Confirm to close the app',
+                  title: S.of(context).areYouSureYouWantToExit,
+                  message: S.of(context).confirmToCloseTheApp,
                   cancel: S.of(context).cancel,
                 ),
           );
@@ -77,7 +78,7 @@ class NavigationPage extends HookConsumerWidget {
           bottomNavigationBar:
               currentIndex.value == null
                   ? null
-                  : TbNavigationBarWidget(
+                  : TvtNavBar(
                     currentIndex: currentIndex.value!,
                     onTap: (index) {
                       if (index == currentIndex.value) {
@@ -97,7 +98,7 @@ class NavigationPage extends HookConsumerWidget {
                         context.push(path);
                       }
                     },
-                    customBottomBarItems:
+                    items:
                         items
                             .map(
                               (item) => TbMainNavigationItem(

@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: privacy policy and terms links; no region selection.
 import 'package:thingsboard_app/modules/main/model/navigation_type.dart';
 
 abstract final class ThingsboardAppConstants {
@@ -13,7 +14,8 @@ abstract final class ThingsboardAppConstants {
   static const thingsboardAndroidAppSecret = String.fromEnvironment(
     'thingsboardAndroidAppSecret',
   );
-  static const ignoreRegionSelection = thingsBoardApiEndpoint != '';
+  static const privacyPolicyUrl = String.fromEnvironment('privacyPolicyUrl');
+  static const termsOfUseUrl = String.fromEnvironment('termsOfUseUrl');
   static final navigationType = 
   TbNavigationType.fromString(
   const String.fromEnvironment('navigationType'),

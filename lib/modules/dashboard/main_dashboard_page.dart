@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: the phone's Back button works like the arrow.
 import 'package:flutter/material.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -5,6 +6,7 @@ import 'package:thingsboard_app/modules/dashboard/presentation/controller/dashbo
 import 'package:thingsboard_app/modules/dashboard/presentation/controller/dashboard_page_controller.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/widgets/dashboard_widget.dart';
 import 'package:thingsboard_app/utils/services/endpoint/i_endpoint_service.dart';
+import 'package:thingsboard_app/tvt/dashboard_back.dart';
 import 'package:thingsboard_app/widgets/tb_app_bar.dart';
 
 class MainDashboardPage extends StatefulWidget {
@@ -29,6 +31,36 @@ class _MainDashboardPageState extends State<MainDashboardPage>
 
   @override
   Widget build(BuildContext context) {
+    return DashboardBackHandler(
+      onBack: () async {
+        // The dashboard list is showing, not a dashboard.
+        if (widget.controller.pageCtrl.index != 1) {
+          return false;
+        }
+        await _goBack();
+        return true;
+      },
+      child: _buildPage(context),
+    );
+  }
+
+  Future<void> _goBack() async {
+    if (_dashboardController?.rightLayoutOpened.value == true) {
+      await _dashboardController?.toggleRightLayout();
+      return;
+    }
+
+    final controller = _dashboardController?.controller;
+    if (await controller?.canGoBack() == true) {
+      await controller?.goBack();
+    } else {
+      widget.controller.closeDashboard().then(
+        (_) => _dashboardLoadingCtrl?.value = true,
+      );
+    }
+  }
+
+  Widget _buildPage(BuildContext context) {
     return ValueListenableBuilder<String>(
       valueListenable: dashboardTitleValue,
       builder: (context, title, _) {
@@ -36,21 +68,7 @@ class _MainDashboardPageState extends State<MainDashboardPage>
           appBar: TbAppBar(
             leading: IconButton(
               icon: const Icon(Icons.arrow_back),
-              onPressed: () async {
-                if (_dashboardController?.rightLayoutOpened.value == true) {
-                  await _dashboardController?.toggleRightLayout();
-                  return;
-                }
-
-                final controller = _dashboardController?.controller;
-                if (await controller?.canGoBack() == true) {
-                  await controller?.goBack();
-                } else {
-                  widget.controller.closeDashboard().then(
-                    (_) => _dashboardLoadingCtrl?.value = true,
-                  );
-                }
-              },
+              onPressed: _goBack,
             ),
             elevation: 1,
             shadowColor: Colors.transparent,

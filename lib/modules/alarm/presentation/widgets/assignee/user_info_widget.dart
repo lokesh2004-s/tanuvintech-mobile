@@ -1,4 +1,6 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/utils/ui/text_extension.dart';
 
@@ -42,7 +44,7 @@ class UserInfoWidget extends StatelessWidget {
                   Text(name).boldSubString(
                     searchText ?? '',
                     highlightedColor: Theme.of(context).primaryColor,
-                    regularColor: Colors.black.withValues(alpha: .76),
+                    regularColor: AppColors.primaryNavy,
                   ),
                   const SizedBox(height: 4),
                   Visibility(
@@ -54,7 +56,7 @@ class UserInfoWidget extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                       regularTextStyle: TbTextStyles.bodyMedium.copyWith(
-                        color: Colors.black.withValues(alpha: .38),
+                        color: const Color(0xFF62667A),
                       ),
                     ),
                   ),

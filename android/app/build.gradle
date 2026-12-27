@@ -1,8 +1,6 @@
+// Modified by Tanuvintech: own app id, upload-key signing, https-only releases, current Android SDK.
 plugins {
     id 'com.android.application'
-        // START: FlutterFire Configuration
-  //  id 'com.google.gms.google-services'
-    // END: FlutterFire Configuration
     id 'kotlin-android'
     id 'dev.flutter.flutter-gradle-plugin'
 }
@@ -35,67 +33,78 @@ def flutterVersionName = localProperties.getProperty('flutter.versionName')
 if (flutterVersionName == null) {
     flutterVersionName = '1.0'
 }
-def customScheme = getDartDefineValue('thingsboardOAuth2CallbackUrlScheme') ?: 'org.thingsboard.app.auth'
-def customLabel = getDartDefineValue('androidApplicationName') ?: 'Thingsboard app'
-def appLinksUrlHost = getDartDefineValue('appLinksUrlHost') ?: 'demo.thingsboard.io'
-def webPathPrefix = getDartDefineValue('webPathPrefix') ?: '/api/noauth/qr'
-def appLinksUrlScheme = getDartDefineValue('appLinksUrlScheme') ?: 'https'
+def apiEndpoint = getDartDefineValue('thingsboardApiEndpoint') ?: ''
+def customScheme = getDartDefineValue('thingsboardOAuth2CallbackUrlScheme') ?: 'com.tanuvintech.app.auth'
+// A build against a plain-http server (a developer's PC) may use cleartext; every other build is https only.
+def localServer = apiEndpoint.startsWith('http://')
+
+def keyProperties = new Properties()
+def keyPropertiesFile = rootProject.file('key.properties')
+if (keyPropertiesFile.exists()) {
+    keyPropertiesFile.withReader('UTF-8') { keyProperties.load(it) }
+}
+
 android {
-namespace "org.thingsboard.app"
-    ndkVersion "29.0.13113456 rc1"
-    compileSdkVersion 35
-    sourceSets {
-        main.java.srcDirs += 'src/main/kotlin'
-    }
+    namespace "com.tanuvintech.app"
+    ndkVersion "28.2.13676358" // 28+ aligns native libraries to 16 KB pages, which Google Play requires
+    compileSdk 36
 
     defaultConfig {
-        applicationId getDartDefineValue('androidApplicationId')?: "org.thingsboard.app"
-        minSdkVersion 24
-        targetSdkVersion 36
+        applicationId "com.tanuvintech.app"
+        minSdk 24
+        targetSdk 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         manifestPlaceholders = [
-    authScheme: customScheme,
-    appLabel: customLabel,
-    appLinksUrlHost: appLinksUrlHost,
-    webPathPrefix: webPathPrefix,
-    appLinksUrlScheme: appLinksUrlScheme
-]
+            authScheme: customScheme,
+            networkSecurityConfig: localServer ? '@xml/network_security_config_local' : '@xml/network_security_config'
+        ]
     }
-compileOptions {
-        coreLibraryDesugaringEnabled true 
+    compileOptions {
+        coreLibraryDesugaringEnabled true
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
     kotlinOptions {
         jvmTarget = "17"
     }
-    buildTypes {
-        release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig signingConfigs.debug
-            // Custom proguard rules
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-
+    signingConfigs {
+        if (keyPropertiesFile.exists()) {
+            release {
+                storeFile file(keyProperties['storeFile'])
+                storePassword keyProperties['storePassword']
+                keyAlias keyProperties['keyAlias']
+                keyPassword keyProperties['keyPassword']
+            }
         }
     }
-
-    dependencies {
-        implementation 'androidx.browser:browser:1.0.0'
-        coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
-        implementation 'androidx.window:window:1.0.0'
-        implementation 'androidx.window:window-java:1.0.0'
-    }
-    android.applicationVariants.all { variant ->
-    variant.outputs.all { output ->
-        def builtType = variant.buildType.name
-        def versionName = variant.versionName
-        def versionCode = variant.versionCode
-
-        outputFileName = "${customLabel}-${builtType}-${versionName}+${versionCode}.apk"
+    buildTypes {
+        release {
+            // Without key.properties only local test APKs can be built (debug key); bundleRelease stops below.
+            signingConfig keyPropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
     }
 }
+
+dependencies {
+    implementation 'androidx.browser:browser:1.8.0'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+}
+
+// The bundle that goes to Google Play must be complete. Checked before the work starts, not after it.
+gradle.taskGraph.whenReady { graph ->
+    if (!graph.hasTask("${project.path}:bundleRelease")) return
+    def privacyUrl = getDartDefineValue('privacyPolicyUrl') ?: ''
+    def problems = []
+    if (!apiEndpoint.startsWith('https://')) problems << 'thingsboardApiEndpoint must be an https:// address'
+    if (apiEndpoint.contains('example')) problems << 'thingsboardApiEndpoint is still the example address'
+    if (apiEndpoint.endsWith('/')) problems << 'thingsboardApiEndpoint must not end with /'
+    if (!privacyUrl.startsWith('https://')) problems << 'privacyPolicyUrl must be an https:// address'
+    if (privacyUrl.contains('example')) problems << 'privacyPolicyUrl is still the example address'
+    if (!keyPropertiesFile.exists()) problems << 'android/key.properties is missing (see docs/PLAY_STORE.md)'
+    if ((keyProperties['storePassword'] ?: '').startsWith('PUT-THE')) problems << 'android/key.properties still has no password'
+    if (problems) throw new GradleException('Not ready for Google Play:\n - ' + problems.join('\n - '))
 }
 
 flutter {

@@ -1,4 +1,4 @@
-import 'package:auto_size_text/auto_size_text.dart';
+// Modified by Tanuvintech: own dashboard card.
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:thingsboard_app/constants/assets_path.dart';
@@ -6,6 +6,8 @@ import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/utils.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
+import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 
 class DashboardGridCard extends StatefulWidget {
   const DashboardGridCard({super.key, required this.dashboard});
@@ -32,53 +34,34 @@ class _DashboardGridCardState extends State<DashboardGridCard> {
     } else {
       image = SvgPicture.asset(
         ThingsboardImage.dashboardPlaceholder,
-        colorFilter: ColorFilter.mode(
-          Theme.of(context).primaryColor,
-          BlendMode.overlay,
-        ),
         semanticsLabel: 'Dashboard',
       );
     }
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(4),
-      child: Column(
-        children: [
-          Expanded(
-            child: Stack(
-              children: [
-                SizedBox.expand(
-                  child: FittedBox(
-                    clipBehavior: Clip.hardEdge,
-                    fit: BoxFit.cover,
-                    child: image,
-                  ),
-                ),
-              ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: FittedBox(
+            clipBehavior: Clip.hardEdge,
+            fit: BoxFit.cover,
+            child: image,
+          ),
+        ),
+        Ink(
+          color: AppColors.cream,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Text(
+            widget.dashboard.title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TbTextStyles.labelMedium.copyWith(
+              color: AppColors.primaryNavy,
+              fontWeight: FontWeight.w800,
             ),
           ),
-          const Divider(height: 1),
-          SizedBox(
-            height: 44,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              child: Center(
-                child: AutoSizeText(
-                  widget.dashboard.title,
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14,
-                    height: 20 / 14,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
@@ -75,7 +76,7 @@ class SelectProviderTypeWidget extends HookConsumerWidget {
                     color: AppColors.notificationSuccess.withValues(
                       alpha: 0.06,
                     ),
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
                     S
@@ -261,7 +262,7 @@ class SelectProviderTypeWidget extends HookConsumerWidget {
                                         ),
                                       );
                                     },
-                                    title: 'Select method',
+                                    title: S.of(context).selectMethod,
                                     allItems:
                                         activeProviders
                                             .where(

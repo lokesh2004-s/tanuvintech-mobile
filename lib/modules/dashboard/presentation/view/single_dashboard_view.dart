@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: the phone's Back button works like the arrow.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -5,6 +6,7 @@ import 'package:thingsboard_app/modules/dashboard/di/dashboards_di.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/controller/dashboard_controller.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/widgets/dashboard_widget.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
+import 'package:thingsboard_app/tvt/dashboard_back.dart';
 import 'package:thingsboard_app/widgets/tb_app_bar.dart';
 
 class SingleDashboardView extends StatefulWidget {
@@ -36,25 +38,38 @@ class _SingleDashboardViewState extends State<SingleDashboardView>
 
   DashboardController? _dashboardController;
 
+  /// Goes back inside the dashboard. Returns false if there is nothing to go
+  /// back to.
+  Future<bool> _goBackInside() async {
+    if (_dashboardController?.rightLayoutOpened.value == true) {
+      await _dashboardController?.toggleRightLayout();
+      return true;
+    }
+    final controller = _dashboardController?.controller;
+    if (await controller?.canGoBack() == true) {
+      await controller?.goBack();
+      return true;
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
+    return DashboardBackHandler(
+      onBack: _goBackInside,
+      child: _buildPage(context),
+    );
+  }
+
+  Widget _buildPage(BuildContext context) {
     return Scaffold(
       appBar: TbAppBar(
         leading: context.canPop()
           ? IconButton(
               icon: const Icon(Icons.arrow_back),
               onPressed: () async {
-                if (_dashboardController?.rightLayoutOpened.value == true) {
-                  await _dashboardController?.toggleRightLayout();
-                  return;
-                }
-                final controller = _dashboardController?.controller;
-                if (await controller?.canGoBack() == true) {
-                  await controller?.goBack();
-                } else {
-                  if (context.mounted) {
-                    Navigator.of(context).pop();
-                  }
+                if (!await _goBackInside() && context.mounted) {
+                  Navigator.of(context).pop();
                 }
               },
             )

@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
@@ -36,7 +37,7 @@ class _AlarmEditCommentState extends State<AlarmEditCommentTextField> {
           ),
         ),
         hintStyle: TbTextStyles.bodyLarge.copyWith(
-          color: Colors.black.withValues(alpha: .38),
+          color: const Color(0xFF62667A),
         ),
         hintText: S.of(context).addCommentMessage,
         suffixIcon: Row(

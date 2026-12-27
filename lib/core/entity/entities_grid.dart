@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: translated error with a Try again button.
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -5,6 +6,8 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/core/entity/entity_grid_card.dart';
+import 'package:thingsboard_app/generated/l10n.dart';
+import 'package:thingsboard_app/utils/ui/pagination_widgets/first_page_exception_widget.dart';
 
 mixin EntitiesGridStateBase on ConsumerStatefulWidget {
   @override
@@ -56,8 +59,14 @@ class _EntitiesGridState<T, P> extends BaseEntitiesState<T, P> {
                 onEntityTap: (i) => widget.onEntityTap(i, ref),
                 settings: widget.entityGridCardSettings(item),
               ),
-              firstPageErrorIndicatorBuilder: (context) => Text("first page error"),
-              newPageErrorIndicatorBuilder: (context) => Text("new page error"),
+              firstPageErrorIndicatorBuilder: (context) => FirstPageExceptionIndicator(
+                    title: S.of(context).somethingWentWrong,
+                    onTryAgain: pagingController.retryLastFailedRequest,
+                  ),
+              newPageErrorIndicatorBuilder: (context) => FirstPageExceptionIndicator(
+                    title: S.of(context).somethingWentWrong,
+                    onTryAgain: pagingController.retryLastFailedRequest,
+                  ),
               firstPageProgressIndicatorBuilder:
                   firstPageProgressIndicatorBuilder,
               newPageProgressIndicatorBuilder: newPageProgressIndicatorBuilder,

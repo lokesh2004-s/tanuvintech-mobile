@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: only dashboards of our server may use the camera; links are matched by origin.
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -10,6 +11,7 @@ import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/dashboard/domain/export_module.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/controller/dashboard_controller.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/controller/dashboard_page_controller.dart';
+import 'package:thingsboard_app/tvt/web_permissions.dart';
 import 'package:thingsboard_app/utils/services/endpoint/i_endpoint_service.dart';
 import 'package:thingsboard_app/utils/services/mobile_actions/widget_action_handler.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
@@ -51,7 +53,9 @@ class _DashboardState extends State<DashboardWidget> {
     useShouldOverrideUrlLoading: true,
     mediaPlaybackRequiresUserGesture: false,
     supportZoom: false,
-    clearCache: true,
+    // Modified by Tanuvintech: keep the cache. The script files (several MB) have
+    // a hash in their names; clearing loaded them again for every dashboard.
+    clearCache: false,
     allowsInlineMediaPlayback: true,
     allowsBackForwardNavigationGestures: false,
   );
@@ -80,7 +84,8 @@ class _DashboardState extends State<DashboardWidget> {
                 Platform.isIOS &&
                     navigationAction.navigationType ==
                         NavigationType.LINK_ACTIVATED) {
-              if (uriString.startsWith(endpoint)) {
+              if (uriString.startsWith(endpoint) &&
+                  isSameOrigin(uri, Uri.parse(endpoint))) {
                 var target = uriString.substring(endpoint.length);
                 // translate-me-ignore-next-line
                 if (!target.startsWith('?accessToken')) {
@@ -153,7 +158,16 @@ class _DashboardState extends State<DashboardWidget> {
             );
 
             return PermissionResponse(
-              action: PermissionResponseAction.GRANT,
+              action:
+                  isSameOrigin(
+                            request.origin,
+                            WebUri(getIt<IEndpointService>().getCachedEndpoint()),
+                          ) &&
+                          request.resources.every(
+                            (r) => r == PermissionResourceType.CAMERA,
+                          )
+                      ? PermissionResponseAction.GRANT
+                      : PermissionResponseAction.DENY,
               resources: request.resources,
             );
           },
@@ -338,7 +352,7 @@ class _DashboardState extends State<DashboardWidget> {
   }
 
   SnackBar _buildWarnSnackBar(Object error) {
-    String errorMessage = 'Unexpected error';
+    String errorMessage = S.current.unexpectedError;
     if (error is UnimplementedError) {
       errorMessage = error.message ?? '';
     }

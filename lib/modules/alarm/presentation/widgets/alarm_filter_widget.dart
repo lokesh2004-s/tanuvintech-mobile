@@ -1,4 +1,6 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 
 class AlarmFilterWidget extends StatelessWidget {
@@ -21,8 +23,8 @@ class AlarmFilterWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.black.withValues(alpha: 0.12)),
-        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: AppColors.bordersLight),
+        borderRadius: BorderRadius.circular(20),
       ),
       width: double.infinity,
       child: Column(
@@ -36,7 +38,7 @@ class AlarmFilterWidget extends StatelessWidget {
                 Text(
                   filterTitle,
                   style: TbTextStyles.labelLarge.copyWith(
-                    color: Colors.black.withValues(alpha: 0.76),
+                    color: AppColors.primaryNavy,
                   ),
                 ),
                 Visibility(

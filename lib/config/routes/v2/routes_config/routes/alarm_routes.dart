@@ -1,5 +1,5 @@
+// Modified by Tanuvintech: details open in the same navigator, so a dashboard can open from them.
 import 'package:go_router/go_router.dart';
-import 'package:thingsboard_app/config/routes/v2/router_2.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/view/alarm_details_page.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/view/alarms_page.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/view/alarms_search_page.dart';
@@ -26,7 +26,6 @@ final alarmRoutes = [
     routes: [
  GoRoute(
     path: '${AlarmRoutes.alarmDetails}/:id',
-   parentNavigatorKey: globalNavigatorKey,
     builder: (context, state) {
       final id = state.pathParameters['id']!;
       return AlarmDetailsPage( id: id);

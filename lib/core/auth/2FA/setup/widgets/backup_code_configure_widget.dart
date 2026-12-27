@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -58,11 +59,11 @@ class BackupCodeConfigureWidget
                   spacing: 8,
                   children: [
                     Text(
-                      "Print out the codes so you have them handy when you need to use them to log in to your account. You can use each backup code once.",
+                      S.of(context).backupCodesPrint,
                       style: TbTextStyles.bodyMedium,
                     ),
                     Text(
-                      "Once you leave this page, these codes cannot be shown again. Store them safely using the options above.",
+                      S.of(context).backupCodesOnce,
                       style: TbTextStyles.bodyMedium,
                     ),
                   ],
@@ -73,7 +74,7 @@ class BackupCodeConfigureWidget
                     vertical: 16,
                   ),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: AppColors.bordersLight),
                   ),
                   child: SelectableRegion(
@@ -122,7 +123,7 @@ class BackupCodeConfigureWidget
                           );
                         },
                         icon: const Icon(Icons.download),
-                        label: const Text('Download (txt)'),
+                        label: Text(S.of(context).downloadTxt),
                       ),
                     ),
                   ],

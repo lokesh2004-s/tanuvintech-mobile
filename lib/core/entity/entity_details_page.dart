@@ -1,6 +1,10 @@
+// Modified by Tanuvintech: values in a card; Tanuvintech colours and corners; a failed request says so and can be tried again.
 import 'package:flutter/material.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
+import 'package:thingsboard_app/tvt/retry.dart';
+import 'package:thingsboard_app/tvt/ui/tvt_widgets.dart';
+import 'package:thingsboard_app/utils/ui/pagination_widgets/first_page_exception_widget.dart';
 import 'package:thingsboard_app/widgets/tb_app_bar.dart';
 import 'package:thingsboard_app/widgets/tb_progress_indicator.dart';
 
@@ -20,13 +24,13 @@ abstract class EntityDetailsPage<T extends BaseData> extends StatefulWidget {
        _hideAppBar = hideAppBar,
        _appBarElevation = appBarElevation;
   final labelTextStyle = const TextStyle(
-    color: Color(0xFF757575),
+    color: Color(0xFF62667A),
     fontSize: 14,
     height: 20 / 14,
   );
 
   final valueTextStyle = const TextStyle(
-    color: Color(0xFF282828),
+    color: Color(0xFF1B2543),
     fontSize: 14,
     height: 20 / 14,
   );
@@ -58,7 +62,11 @@ class _EntityDetailsPageState<T extends BaseData>
   @override
   void initState() {
     super.initState();
-    entityFuture = widget.fetchEntity(widget._entityId);
+    _load();
+  }
+
+  void _load() {
+    entityFuture = readWithRetry(() => widget.fetchEntity(widget._entityId));
     final ValueNotifier<String>? detailsTitle = widget.detailsTitle();
     if (detailsTitle == null) {
       titleValue = ValueNotifier(widget._defaultTitle);
@@ -66,7 +74,7 @@ class _EntityDetailsPageState<T extends BaseData>
         if (value is HasName) {
           titleValue.value = (value! as HasName).getName();
         }
-      });
+      }, onError: (_) {});
     } else {
       titleValue = detailsTitle;
     }
@@ -121,6 +129,12 @@ class _EntityDetailsPageState<T extends BaseData>
         future: entityFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
+              if (snapshot.hasError) {
+                return FirstPageExceptionIndicator(
+                  title: S.of(context).somethingWentWrong,
+                  onTryAgain: () => setState(_load),
+                );
+              }
             final entity = snapshot.data;
             if (entity != null) {
               return widget.buildEntityDetails(context, entity);
@@ -152,58 +166,17 @@ abstract class ContactBasedDetailsPage<T extends ContactBased>
 
   @override
   Widget buildEntityDetails(BuildContext context, T entity) {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(S.of(context).title, style: labelTextStyle),
-          Text(entity.getName(), style: valueTextStyle),
-          const SizedBox(height: 16),
-          Text(S.of(context).country, style: labelTextStyle),
-          Text(entity.country ?? '', style: valueTextStyle),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Flexible(
-                fit: FlexFit.tight,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(S.of(context).city, style: labelTextStyle),
-                    Text(entity.city ?? '', style: valueTextStyle),
-                  ],
-                ),
-              ),
-              Flexible(
-                fit: FlexFit.tight,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(S.of(context).stateOrProvince, style: labelTextStyle),
-                    Text(entity.state ?? '', style: valueTextStyle),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Text(S.of(context).postalCode, style: labelTextStyle),
-          Text(entity.zip ?? '', style: valueTextStyle),
-          const SizedBox(height: 16),
-          Text(S.of(context).address, style: labelTextStyle),
-          Text(entity.address ?? '', style: valueTextStyle),
-          const SizedBox(height: 16),
-          Text(S.of(context).address2, style: labelTextStyle),
-          Text(entity.address2 ?? '', style: valueTextStyle),
-          const SizedBox(height: 16),
-          Text(S.of(context).phone, style: labelTextStyle),
-          Text(entity.phone ?? '', style: valueTextStyle),
-          const SizedBox(height: 16),
-          Text(S.of(context).email, style: labelTextStyle),
-          Text(entity.email ?? '', style: valueTextStyle),
-        ],
-      ),
-    );
+    final s = S.of(context);
+    return TvtDetails([
+      (s.title, entity.getName()),
+      (s.email, entity.email),
+      (s.phone, entity.phone),
+      (s.address, entity.address),
+      (s.address2, entity.address2),
+      (s.city, entity.city),
+      (s.stateOrProvince, entity.state),
+      (s.postalCode, entity.zip),
+      (s.country, entity.country),
+    ]);
   }
 }

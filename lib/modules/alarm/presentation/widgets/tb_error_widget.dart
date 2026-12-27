@@ -1,5 +1,7 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/constants/assets_path.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
@@ -21,13 +23,13 @@ class TbErrorWidget extends StatelessWidget {
         Text(
           title ?? S.of(context).failedToLoadTheList,
           style: TbTextStyles.titleXs.copyWith(
-            color: Colors.black.withValues(alpha: .87),
+            color: AppColors.primaryNavy,
           ),
         ),
         Text(
           message ?? S.of(context).tryRefreshing,
           style: TbTextStyles.bodyLarge.copyWith(
-            color: Colors.black.withValues(alpha: .54),
+            color: AppColors.textTertiary,
           ),
         ),
         const SizedBox(height: 32),

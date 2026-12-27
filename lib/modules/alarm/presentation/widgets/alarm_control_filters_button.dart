@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 
@@ -58,12 +59,6 @@ class AlarmControlFiltersButton extends StatelessWidget {
         FilledButton(
           onPressed: onUpdateTap,
           style: ButtonStyle(
-            shape: WidgetStateProperty.all(
-              RoundedRectangleBorder(
-                // Change your radius here
-                borderRadius: BorderRadius.circular(4),
-              ),
-            ),
             padding: WidgetStateProperty.all(
               const EdgeInsets.symmetric(
                 horizontal: 16,

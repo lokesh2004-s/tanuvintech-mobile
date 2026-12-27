@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: search opens in the same navigator.
 import 'package:flutter/material.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 
@@ -106,7 +107,7 @@ class _DevicesListPageState extends State<DevicesListPage>
               }
               getIt<ThingsboardAppRouter>()
               // translate-me-ignore-next-line
-              .navigateTo('/devices/deviceList?${params.join('&')}');
+              .navigateTo('/deviceList?${params.join('&')}');
             },
           ),
         ],

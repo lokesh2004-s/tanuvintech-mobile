@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 
@@ -18,17 +19,17 @@ class TbAlertDialog extends StatelessWidget {
     return AlertDialog(
       title: title,
       titleTextStyle: TbTextStyles.titleXs.copyWith(
-        color: const Color(0xff1D1B20),
+        color: const Color(0xFF1B2543),
       ),
       titlePadding: const EdgeInsets.all(24),
       contentPadding: const EdgeInsets.only(bottom: 24, left: 24, right: 24),
       content: content,
       contentTextStyle: TbTextStyles.bodyMedium.copyWith(
-        color: const Color(0xff49454F),
+        color: const Color(0xFF62667A),
       ),
       actions: actions,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(8)),
+        borderRadius: BorderRadius.all(Radius.circular(24)),
       ),
     );
   }

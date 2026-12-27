@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: own asset card; Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
@@ -5,6 +6,7 @@ import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
+import 'package:thingsboard_app/tvt/ui/tvt_widgets.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 
 mixin AssetsBase on EntitiesBase<AssetInfo, PageLink> {
@@ -53,87 +55,13 @@ mixin AssetsBase on EntitiesBase<AssetInfo, PageLink> {
   }
 
   Widget _buildCard(BuildContext context, AssetInfo asset) {
-    return Row(
-      children: [
-        Flexible(
-          fit: FlexFit.tight,
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: Row(
-              children: [
-                const SizedBox(width: 16),
-                Flexible(
-                  fit: FlexFit.tight,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Flexible(
-                            child: Text(
-                              asset.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Color(0xFF282828),
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                height: 20 / 14,
-                              ),
-                            ),
-                          ),
-                          Text(
-                            entityDateFormat.format(
-                              DateTime.fromMillisecondsSinceEpoch(
-                                asset.createdTime!,
-                              ),
-                            ),
-                            style: const TextStyle(
-                              color: Color(0xFFAFAFAF),
-                              fontSize: 12,
-                              fontWeight: FontWeight.normal,
-                              height: 16 / 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                      if (asset.label?.isNotEmpty == true)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 2),
-                          child: Text(
-                            asset.label!,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: Color(0xFFAFAFAF),
-                              fontSize: 12,
-                              fontWeight: FontWeight.normal,
-                              fontStyle: FontStyle.italic,
-                              height: 16 / 12,
-                            ),
-                          ),
-                        ),
-                      const SizedBox(height: 4),
-                      Text(
-                        asset.type,
-                        style: const TextStyle(
-                          color: Color(0xFFAFAFAF),
-                          fontSize: 12,
-                          fontWeight: FontWeight.normal,
-                          height: 1.33,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 16),
-                const Icon(Icons.chevron_right, color: Color(0xFFACACAC)),
-                const SizedBox(width: 16),
-              ],
-            ),
-          ),
-        ),
+    return TvtCardContent(
+      title: asset.name,
+      values: [
+        (S.of(context).type, asset.type),
+        (S.of(context).label, asset.label),
+        (S.of(context).customer, asset.customerTitle),
+        (S.of(context).created, entityDate(asset.createdTime)),
       ],
     );
   }
@@ -157,7 +85,7 @@ mixin AssetsBase on EntitiesBase<AssetInfo, PageLink> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: Color(0xFF282828),
+                          color: Color(0xFF1B2543),
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                           height: 1.7,
@@ -171,7 +99,7 @@ mixin AssetsBase on EntitiesBase<AssetInfo, PageLink> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              color: Color(0xFFAFAFAF),
+                              color: Color(0xFF62667A),
                               fontSize: 12,
                               fontWeight: FontWeight.normal,
                               fontStyle: FontStyle.italic,
@@ -182,7 +110,7 @@ mixin AssetsBase on EntitiesBase<AssetInfo, PageLink> {
                       Text(
                         asset.type,
                         style: const TextStyle(
-                          color: Color(0xFFAFAFAF),
+                          color: Color(0xFF62667A),
                           fontSize: 12,
                           fontWeight: FontWeight.normal,
                           height: 1.33,

@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: Back from a device's dashboard returns to the device list; own device card; Tanuvintech colours and corners.
 import 'dart:core';
 
 import 'package:flutter/material.dart';
@@ -5,14 +6,15 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:thingsboard_app/config/routes/router.dart';
 import 'package:thingsboard_app/config/routes/v2/router_2.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/constants/assets_path.dart';
 import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/dashboard/domain/entites/dashboard_arguments.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
+import 'package:thingsboard_app/tvt/ui/tvt_widgets.dart';
 import 'package:thingsboard_app/utils/services/device_profile/device_profile_cache.dart';
 import 'package:thingsboard_app/utils/services/device_profile/model/cached_device_profile.dart';
 import 'package:thingsboard_app/utils/services/entity_query_api.dart';
@@ -51,7 +53,7 @@ mixin DevicesBase on EntitiesBase<EntityData, EntityDataQuery> {
         entityName: device.field('name'),
         entityLabel: device.field('label'),
       );
-          globalNavigatorKey.currentContext?.pushReplacement(
+          globalNavigatorKey.currentContext?.push(
           '/dashboard',
           extra: DashboardArgumentsEntity(
             id: dashboardId,
@@ -184,209 +186,45 @@ class _DeviceCardState extends State<DeviceCard> {
   }
 
   Widget buildCard(BuildContext context) {
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: Container(
-            alignment: Alignment.centerLeft,
-            child: Container(
-              width: 4,
-              decoration: BoxDecoration(
-                color:
-                    widget.device.attribute('active') == 'true'
-                        ? const Color(0xFF008A00)
-                        : const Color(0xFFAFAFAF),
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(4),
-                  bottomLeft: Radius.circular(4),
-                ),
+    final device = widget.device;
+    final active = device.attribute('active') == 'true';
+    return FutureBuilder<CachedDeviceProfileInfo>(
+      future: deviceProfileFuture,
+      builder: (context, snapshot) {
+        final info = snapshot.data?.info;
+        return TvtCardContent(
+          title: device.field('name')!,
+          leading:
+              widget.displayImage && info?.image != null
+                  ? ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: SizedBox.square(
+                      dimension: 40,
+                      child: Utils.imageFromTbImage(
+                        context,
+                        tbClient,
+                        info!.image,
+                      ),
+                    ),
+                  )
+                  : null,
+          trailing: TvtPill(
+            active ? S.of(context).active : S.of(context).inactive,
+            active ? AppColors.stateOk : AppColors.stateOff,
+          ),
+          values: [
+            (S.of(context).type, device.field('type')),
+            (S.of(context).label, device.field('label')),
+            (
+              S.of(context).created,
+              entityDateFormat.format(
+                DateTime.fromMillisecondsSinceEpoch(device.createdTime!),
               ),
             ),
-          ),
-        ),
-        FutureBuilder<CachedDeviceProfileInfo>(
-          future: deviceProfileFuture,
-          builder: (context, snapshot) {
-            if (snapshot.hasData &&
-                snapshot.connectionState == ConnectionState.done) {
-              final profile = snapshot.data!;
-              final bool hasDashboard = profile.info.defaultDashboardId != null;
-              Widget image;
-              BoxFit imageFit;
-              if (profile.info.image != null) {
-                image = Utils.imageFromTbImage(
-                  context,
-                  tbClient,
-                  profile.info.image,
-                );
-                imageFit = BoxFit.contain;
-              } else {
-                image = SvgPicture.asset(
-                  ThingsboardImage.deviceProfilePlaceholder,
-
-                  semanticsLabel: 'Device',
-                );
-                imageFit = BoxFit.contain;
-              }
-              return Row(
-                children: [
-                  const SizedBox(width: 20),
-                  Flexible(
-                    fit: FlexFit.tight,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 12),
-                        Row(
-                          children: [
-                            if (widget.displayImage)
-                              Container(
-                                width: 40,
-                                height: 40,
-                                decoration: const BoxDecoration(
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(4),
-                                  ),
-                                ),
-                                child: ClipRRect(
-                                  borderRadius: const BorderRadius.all(
-                                    Radius.circular(4),
-                                  ),
-                                  child: Stack(
-                                    children: [
-                                      Positioned.fill(
-                                        child: FittedBox(
-                                          fit: imageFit,
-                                          child: image,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            const SizedBox(width: 12),
-                            Flexible(
-                              fit: FlexFit.tight,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Flexible(
-                                        fit: FlexFit.tight,
-                                        child: Text(
-                                          widget.device.field('name')!,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                            color: Color(0xFF282828),
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w500,
-                                            height: 20 / 14,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 12),
-                                      Text(
-                                        entityDateFormat.format(
-                                          DateTime.fromMillisecondsSinceEpoch(
-                                            widget.device.createdTime!,
-                                          ),
-                                        ),
-                                        style: const TextStyle(
-                                          color: Color(0xFFAFAFAF),
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.normal,
-                                          height: 16 / 12,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  if (widget.device.field('label')?.isNotEmpty == true)
-                                    Padding(
-                                      padding: const EdgeInsets.only(top: 2),
-                                      child: Text(
-                                        widget.device.field('label')!,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          color: Color(0xFFAFAFAF),
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.normal,
-                                          fontStyle: FontStyle.italic,
-                                          height: 16 / 12,
-                                        ),
-                                      ),
-                                    ),
-                                  const SizedBox(height: 4),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        widget.device.field('type')!,
-                                        style: const TextStyle(
-                                          color: Color(0xFFAFAFAF),
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.normal,
-                                          height: 16 / 12,
-                                        ),
-                                      ),
-                                      Text(
-                                        widget.device.attribute('active') ==
-                                                'true'
-                                            ? S.of(context).active
-                                            : S.of(context).inactive,
-                                        style: TextStyle(
-                                          color:
-                                              widget.device.attribute(
-                                                        'active',
-                                                      ) ==
-                                                      'true'
-                                                  ? const Color(0xFF008A00)
-                                                  : const Color(0xFFAFAFAF),
-                                          fontSize: 12,
-                                          height: 16 / 12,
-                                          fontWeight: FontWeight.normal,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 16),
-                            if (hasDashboard)
-                              const Icon(
-                                Icons.chevron_right,
-                                color: Color(0xFFACACAC),
-                              ),
-                            if (hasDashboard) const SizedBox(width: 16),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                      ],
-                    ),
-                  ),
-                ],
-              );
-            } else {
-              return SizedBox(
-                height: 64,
-                child: Center(
-                  child: RefreshProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation(
-                      Theme.of(context).colorScheme.primary,
-                    ),
-                  ),
-                ),
-              );
-            }
-          },
-        ),
-      ],
+          ],
+          opens: info?.defaultDashboardId != null,
+        );
+      },
     );
   }
 
@@ -467,7 +305,7 @@ class _DeviceCardState extends State<DeviceCard> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: Color(0xFF282828),
+                          color: Color(0xFF1B2543),
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                           height: 20 / 14,
@@ -484,7 +322,7 @@ class _DeviceCardState extends State<DeviceCard> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: Color(0xFFAFAFAF),
+                        color: Color(0xFF62667A),
                         fontSize: 12,
                         fontWeight: FontWeight.normal,
                         fontStyle: FontStyle.italic,
@@ -500,7 +338,7 @@ class _DeviceCardState extends State<DeviceCard> {
                     Text(
                       widget.device.field('type')!,
                       style: const TextStyle(
-                        color: Color(0xFFAFAFAF),
+                        color: Color(0xFF62667A),
                         fontSize: 12,
                         fontWeight: FontWeight.normal,
                         height: 16 / 12,

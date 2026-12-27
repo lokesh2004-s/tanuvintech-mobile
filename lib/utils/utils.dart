@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: check for an unreachable server.
 import 'dart:convert';
 import 'dart:math';
 
@@ -325,6 +326,17 @@ abstract class Utils {
     return e is ThingsboardError &&
         e.errorCode == ThingsBoardErrorCode.general &&
         e.message == 'Unable to connect';
+  }
+
+  /// True if the server gave no usable answer: no connection, a broken
+  /// connection, or an error of the server itself (it may be restarting).
+  static bool isServerUnavailable(dynamic e) {
+    return e is ThingsboardError &&
+        (isConnectionError(e) ||
+            (e.status ?? 0) >= 500 ||
+            e.errorCode == ThingsBoardErrorCode.general &&
+                e.status == null &&
+                e.error != null);
   }
 
   static ColorFilter toColorFilter(Color color) {

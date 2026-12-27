@@ -1,6 +1,6 @@
+// Modified by Tanuvintech: no device provisioning.
 
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:thingsboard_app/utils/services/mobile_actions/actions/device_provisioning_action.dart';
 import 'package:thingsboard_app/utils/services/mobile_actions/actions/get_location_action.dart';
 import 'package:thingsboard_app/utils/services/mobile_actions/actions/make_phone_call_action.dart';
 import 'package:thingsboard_app/utils/services/mobile_actions/actions/scan_qr_action.dart';
@@ -14,7 +14,6 @@ import 'package:thingsboard_app/utils/services/mobile_actions/widget_mobile_acti
 import 'package:thingsboard_app/utils/services/mobile_actions/widget_mobile_action_type.dart';
 class WidgetActionHandler {
   static final  actions = [
-    DeviceProvisioningAction(),
     UnknownAction(),
     ShowMapLocationAction(),
     ShowMapWithDirectionsAction(),

@@ -1,3 +1,5 @@
+// Modified by Tanuvintech: translated texts, moved imports.
+import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/core/entity/entity_details_page.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
@@ -8,7 +10,7 @@ class TenantDetailsPage extends ContactBasedDetailsPage<Tenant> {
     : super(
         entityId: tenantId,
         defaultTitle: 'Tenant',
-        subTitle: 'Tenant details',
+        subTitle: S.current.tenantDetails,
       );
   final tbClient = getIt<ITbClientService>().client;
   @override

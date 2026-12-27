@@ -1,5 +1,5 @@
+// Modified by Tanuvintech: details open in the same navigator, so a dashboard can open from them.
 import 'package:go_router/go_router.dart';
-import 'package:thingsboard_app/config/routes/v2/router_2.dart';
 import 'package:thingsboard_app/modules/asset/asset_details_page.dart';
 import 'package:thingsboard_app/modules/asset/assets_page.dart';
 
@@ -18,7 +18,6 @@ final assetRoutes = [
     },
     routes: [
  GoRoute(
-     parentNavigatorKey: globalNavigatorKey,
     path: '${AssetRoutes.asset}/:id',
     builder: (context, state) {
       final id = state.pathParameters['id']!;

@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: space between the cards.
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:thingsboard_app/modules/notification/widgets/no_notifications_found_widget.dart';
@@ -64,7 +65,7 @@ class NotificationsList extends StatelessWidget {
             ),
         noItemsFoundIndicatorBuilder: (_) => const NoNotificationsFoundWidget(),
       ),
-      separatorBuilder: (_, _) => const Divider(thickness: 1),
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
     );
   }
 }

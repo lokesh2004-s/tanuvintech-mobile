@@ -1,23 +1,21 @@
-import 'package:fluro/fluro.dart';
+// Modified by Tanuvintech: "Login with" is shown only when the server offers it; no QR sign-in; form on a sheet over the picture.
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:reactive_forms/reactive_forms.dart';
-import 'package:thingsboard_app/config/routes/router.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
 import 'package:thingsboard_app/core/auth/login/provider/oauth_provider.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/footer/login_footer.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/full_screen_loader.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/header/login_header.dart';
+import 'package:thingsboard_app/core/auth/login/widgets/login_page_background.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/o_auth_buttons.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/text_divider.dart';
 import 'package:thingsboard_app/core/auth/login/widgets/text_field.dart';
-import 'package:thingsboard_app/core/logger/tb_logger.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
-import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
 import 'package:thingsboard_app/utils/ui/visibility_widget.dart';
 
@@ -47,36 +45,55 @@ class LoginWidget extends HookConsumerWidget {
       children: [
         ReactiveForm(
           formGroup: form,
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-              child: SingleChildScrollView(
-                child: SizedBox(
-                  height:
-                      mediaQuery.size.height -
-                      mediaQuery.padding.top -
-                      mediaQuery.padding.bottom -
-                      kToolbarHeight,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final top = LoginPageBackground.pictureHeight(context) - 32;
+              return SingleChildScrollView(
+                padding: EdgeInsets.only(top: top),
+                child: Container(
+                  constraints: BoxConstraints(
+                    minHeight: (constraints.maxHeight - top).clamp(
+                      0,
+                      double.infinity,
+                    ),
+                  ),
+                  decoration: const BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(32),
+                    ),
+                  ),
+                  padding: EdgeInsets.fromLTRB(
+                    24,
+                    28,
+                    24,
+                    24 + mediaQuery.padding.bottom,
+                  ),
                   child: Column(
-                    spacing: 16,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 14,
                     children: [
                       const LoginHeader(),
                       Text(
                         S.of(context).loginToYourAccount,
-                        style: TbTextStyles.titleMedium,
+                        style: TbTextStyles.titleMedium.copyWith(
+                          color: AppColors.primaryNavy,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(top: 32),
+                        padding: const EdgeInsets.only(top: 12),
                         child: AutofillGroup(
                           child: Column(
                             spacing: 12,
                             children: [
+                              if (providers.value?.oAuth2Clients.isNotEmpty ??
+                                  false) ...[
                               Text(
                                 S.of(context).loginWith.toUpperCase(),
                                 style: TbTextStyles.labelMedium.copyWith(
                                   fontWeight: FontWeight.w400,
-                                  fontFamily: 'Roboto',
-                                  letterSpacing: 0.4,
+                                        letterSpacing: 0.4,
                                 ),
                               ),
                               OAuthButtons(
@@ -90,6 +107,7 @@ class LoginWidget extends HookConsumerWidget {
                                 clients: providers.value?.oAuth2Clients ?? [],
                               ),
                               TextDivider(text: S.of(context).or),
+                              ],
 
                               Column(
                                 spacing: 24,
@@ -125,49 +143,40 @@ class LoginWidget extends HookConsumerWidget {
                           ),
                         ),
                       ),
-                      Expanded(
-                        child: ReactiveFormConsumer(
-                          builder: (context, formGroup, child) {
-                            return Column(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                SizedBox(
-                                  width: double.infinity,
-                                  child: ElevatedButton(
-                                    style: ElevatedButton.styleFrom(
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 12,
-                                      ),
-                                    ),
-                                    onPressed:
-                                        formGroup.invalid && formGroup.touched
-                                            ? null
-                                            : () async {
-                                              await onLoginPressed(
-                                                context,
-                                                form,
-                                                ref,
-                                                loading
-                                              );
-                                            },
-                                    child: Text(
-                                      S.of(context).login,
-                                      style: TbTextStyles.labelMedium,
-                                    ),
+                      ReactiveFormConsumer(
+                        builder:
+                            (context, formGroup, child) => SizedBox(
+                              width: double.infinity,
+                              height: 52,
+                              child: ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppColors.accentAmber,
+                                  foregroundColor: AppColors.primaryNavy,
+                                ),
+                                onPressed:
+                                    formGroup.invalid && formGroup.touched
+                                        ? null
+                                        : () => onLoginPressed(
+                                          context,
+                                          form,
+                                          ref,
+                                          loading,
+                                        ),
+                                child: Text(
+                                  S.of(context).login,
+                                  style: TbTextStyles.labelLarge.copyWith(
+                                    fontWeight: FontWeight.w800,
                                   ),
                                 ),
-                                const LoginFooter(),
-                              ],
-                            );
-                          },
-                        ),
+                              ),
+                            ),
                       ),
+                      const LoginFooter(),
                     ],
                   ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ),
 
@@ -203,21 +212,6 @@ Future<void> onLoginPressed(
   }
 }
 
-Future<void> onLoginWithBarcode(BuildContext context) async {
-  try {
-    final Barcode? barcode = await getIt<ThingsboardAppRouter>().navigateTo(
-      '/qrCodeScan',
-      transition: TransitionType.nativeModal,
-    );
-
-    if (barcode != null && barcode.rawValue != null) {
-      getIt<ThingsboardAppRouter>().navigateByAppLink(barcode.rawValue);
-    }
-  } catch (e) {
-    getIt<TbLogger>().error('Login with qr code error', e);
-  }
-}
-
 Future<void> onOauth2ButtonPressed(
   OAuth2ClientInfo client,
   BuildContext context,
@@ -225,10 +219,6 @@ Future<void> onOauth2ButtonPressed(
   WidgetRef ref,
 ) async {
   FocusScope.of(context).unfocus();
-  if (client.name == 'qr') {
-    await onLoginWithBarcode(context);
-    return;
-  }
   loading.value = true;
 final res =  await  ref.read(loginProvider.notifier).oauthLogin(client.url);
   loading.value = res;

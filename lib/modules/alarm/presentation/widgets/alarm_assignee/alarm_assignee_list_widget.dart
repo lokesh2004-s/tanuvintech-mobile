@@ -1,6 +1,8 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -40,7 +42,7 @@ class _AssigneeListWidgetState extends State<AlarmAssigneeListWidget> {
             const SizedBox(height: 12),
             Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(12),
                 color: const Color(0xffC7C7CC).withValues(alpha: .5),
               ),
               width: 36,
@@ -79,14 +81,14 @@ class _AssigneeListWidgetState extends State<AlarmAssigneeListWidget> {
                     ),
                   ),
                   hintStyle: TbTextStyles.bodyLarge.copyWith(
-                    color: Colors.black.withValues(alpha: .38),
+                    color: const Color(0xFF62667A),
                   ),
                   hintText: S.of(context).searchUsers(1),
                   contentPadding: const EdgeInsets.fromLTRB(8, 12, 16, 12),
                   isDense: true,
                   prefixIcon: Icon(
                     Icons.search,
-                    color: Colors.black.withValues(alpha: 0.54),
+                    color: AppColors.textTertiary,
                     size: 24,
                   ),
                   suffixIcon:
@@ -102,7 +104,7 @@ class _AssigneeListWidgetState extends State<AlarmAssigneeListWidget> {
                             },
                             icon: Icon(
                               Icons.close_rounded,
-                              color: Colors.black.withValues(alpha: .54),
+                              color: AppColors.textTertiary,
                               size: 24,
                             ),
                           )
@@ -147,7 +149,7 @@ class _AssigneeListWidgetState extends State<AlarmAssigneeListWidget> {
                               UserInfoWidget(
                                 avatar: Icon(
                                   Icons.account_circle,
-                                  color: Colors.black.withValues(alpha: 0.38),
+                                  color: AppColors.textTertiary,
                                   size: 32,
                                 ),
                                 name: S.of(context).unassigned,
@@ -209,14 +211,14 @@ class _AssigneeListWidgetState extends State<AlarmAssigneeListWidget> {
                         Text(
                           S.of(context).noResultsFound,
                           style: TbTextStyles.titleXs.copyWith(
-                            color: Colors.black.withValues(alpha: .87),
+                            color: AppColors.primaryNavy,
                           ),
                         ),
                         const SizedBox(height: 5),
                         Text(
                           S.of(context).tryRefiningYourQuery,
                           style: TbTextStyles.bodyLarge.copyWith(
-                            color: Colors.black.withValues(alpha: .54),
+                            color: AppColors.textTertiary,
                           ),
                         ),
                       ],

@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: translated texts, moved imports.
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -78,7 +79,7 @@ class ProfileEditPage extends HookConsumerWidget {
         ),
         "countryCode": FormControl<Country>(
           validators: [Validators.required],
-          value: CountryService().findByCode('US'),
+          value: CountryService().findByCode('IN'),
         ),
       }),
     );
@@ -97,7 +98,7 @@ class ProfileEditPage extends HookConsumerWidget {
     }, []);
     final phoneController = useMemoized(
       () => PhoneController(
-        initialValue: PhoneNumber(isoCode: IsoCode.fromJson('US'), nsn: ''),
+        initialValue: PhoneNumber(isoCode: IsoCode.fromJson('IN'), nsn: ''),
       ),
     );
     return PopScope(
@@ -112,7 +113,7 @@ class ProfileEditPage extends HookConsumerWidget {
       child: Scaffold(
       appBar: TbAppBar(
         title: Text(
-          '${S.of(context).edit} ${S.of(context).profile.toLowerCase()}',
+          S.of(context).editProfile,
         ),
         leading: IconButton(
           onPressed: () async {

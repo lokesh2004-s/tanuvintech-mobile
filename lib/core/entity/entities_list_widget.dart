@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'dart:async';
 
 import 'package:fading_edge_scrollview/fading_edge_scrollview.dart';
@@ -120,7 +121,7 @@ class _EntitiesListWidgetState<T, P>
       ),
       child: Card(
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         elevation: 0,
         child: Padding(
           padding: const EdgeInsets.all(12),
@@ -142,7 +143,7 @@ class _EntitiesListWidgetState<T, P>
                         return Text(
                           title,
                           style: const TextStyle(
-                            color: Color(0xFF282828),
+                            color: Color(0xFF1B2543),
                             fontSize: 16,
                             fontWeight: FontWeight.normal,
                             height: 1.5,
@@ -197,13 +198,13 @@ class _EntitiesListWidgetState<T, P>
   Widget _buildNoEntitiesFound() {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFFDEDEDE)),
-        borderRadius: BorderRadius.circular(4),
+        border: Border.all(color: const Color(0xFFE8DCC8)),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Center(
         child: Text(
           widget.noItemsFoundText(context),
-          style: const TextStyle(color: Color(0xFFAFAFAF), fontSize: 14),
+          style: const TextStyle(color: Color(0xFF62667A), fontSize: 14),
         ),
       ),
     );

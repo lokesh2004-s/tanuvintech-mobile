@@ -1,3 +1,5 @@
+// Modified by Tanuvintech: a tap anywhere on an alarm opens it.
+import 'package:thingsboard_app/config/routes/router.dart';
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:thingsboard_app/core/entity/entity_list_card.dart';
@@ -27,6 +29,11 @@ class AlarmsList extends StatelessWidget {
           itemBuilder: (context, alarm, index) {
             return EntityListCard(
               alarm,
+              onEntityTap:
+                  (alarm) => getIt<ThingsboardAppRouter>().navigateTo(
+                    // translate-me-ignore-next-line
+                    '/alarms/alarmDetails/${alarm.id?.id}',
+                  ),
               entityCardWidgetBuilder: (_, alarm) {
                 return AlarmCard(alarm: alarm);
               },

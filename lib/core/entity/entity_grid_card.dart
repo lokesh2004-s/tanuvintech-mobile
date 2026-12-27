@@ -1,6 +1,8 @@
+// Modified by Tanuvintech: own card shape.
 import 'package:flutter/material.dart';
 
 import 'package:thingsboard_app/core/entity/entities_base.dart';
+import 'package:thingsboard_app/tvt/ui/tvt_widgets.dart';
 
 class EntityGridCard<T> extends StatelessWidget {
 
@@ -12,43 +14,16 @@ class EntityGridCard<T> extends StatelessWidget {
     required EntityCardSettings settings,
   })  : _entity = entity,
         _onEntityTap = onEntityTap,
-        _entityCardWidgetBuilder = entityCardWidgetBuilder,
-        _settings = settings;
+        _entityCardWidgetBuilder = entityCardWidgetBuilder;
   final T _entity;
   final EntityTapFunction<T>? _onEntityTap;
   final EntityCardWidgetBuilder<T> _entityCardWidgetBuilder;
-  final EntityCardSettings _settings;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        decoration: _settings.dropShadow
-            ? BoxDecoration(
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withAlpha((255 * 0.05).ceil()),
-                    blurRadius: 6.0,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              )
-            : null,
-        child: Card(
-          margin: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(4),
-          ),
-          elevation: 0,
-          child: _entityCardWidgetBuilder(context, _entity),
-        ),
-      ),
-      onTap: () {
-        if (_onEntityTap != null) {
-          _onEntityTap(_entity);
-        }
-      },
+    return TvtCard(
+      onTap: _onEntityTap == null ? null : () => _onEntityTap(_entity),
+      child: _entityCardWidgetBuilder(context, _entity),
     );
   }
 }

@@ -1,4 +1,6 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/design_tokens.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/widgets/alarm_filter_widget.dart';
 
@@ -61,7 +63,7 @@ runSpacing: 8,
               style:
                   !selected.contains(widget.items.elementAt(index))
                       ? TextStyle(
-                        color: Colors.black.withValues(alpha: 0.38),
+                        color: AppColors.textTertiary,
                         fontWeight: FontWeight.w400,
                         fontSize: 13,
                       )
@@ -82,7 +84,7 @@ runSpacing: 8,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
               backgroundColor:
                   !selected.contains(widget.items.elementAt(index))
-                      ? Colors.black.withValues(alpha: 0.06)
+                      ? AppColors.cream
                       : null,
             ),
           ),

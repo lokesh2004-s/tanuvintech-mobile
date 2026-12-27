@@ -1,12 +1,16 @@
+// Modified by Tanuvintech: own first page (what needs a look, dashboards); a title above the tenant list.
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:thingsboard_app/core/auth/login/models/login_state.dart';
 import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
+import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
-import 'package:thingsboard_app/modules/dashboard/presentation/view/dashboards_page.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/view/home_dashboard_page.dart';
 import 'package:thingsboard_app/modules/tenant/tenants_widget.dart';
+import 'package:thingsboard_app/tvt/home/tvt_home_page.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
+import 'package:thingsboard_app/widgets/tb_app_bar.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -61,12 +65,25 @@ class _HomePageState extends ConsumerState<HomePage>
     if (getIt<ITbClientService>().client.isSystemAdmin()) {
       return _buildSysAdminHome(context);
     } else {
-      return const DashboardsPage();
+      return const TvtHomePage();
     }
   }
 
   Widget _buildSysAdminHome(BuildContext context) {
-    return const TenantsWidget();
+    return Scaffold(
+      appBar: TbAppBar(
+        title: Text(S.of(context).tenants),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.search),
+            tooltip: S.of(context).search,
+            // translate-me-ignore-next-line
+            onPressed: () => context.push('/tenants?search=true'),
+          ),
+        ],
+      ),
+      body: const TenantsWidget(),
+    );
   }
 
   @override

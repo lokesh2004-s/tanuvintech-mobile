@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: a new message no longer removes itself; messages stay four seconds.
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:go_router/go_router.dart';
@@ -22,7 +23,9 @@ class OverlayService implements IOverlayService {
     NotificationType type, {
     Duration? duration,
   }) {
-    hideNotification();
+    // Modified by Tanuvintech: dismiss now, not after the next frame. The
+    // delayed version also removed the message that is shown below.
+    toastification.dismissAll(delayForAnimation: false);
     duration ??= const Duration(days: 1);
     Color backgroundColor;
     ToastificationType toastificationType;
@@ -66,7 +69,7 @@ class OverlayService implements IOverlayService {
   }
 
   @override
-  void showErrorNotification(TranslationBuilder message, {Duration? duration = const Duration(seconds: 2)}) {
+  void showErrorNotification(TranslationBuilder message, {Duration? duration = const Duration(seconds: 4)}) {
     return showNotification(
       message,
       NotificationType.error,
@@ -75,19 +78,19 @@ class OverlayService implements IOverlayService {
   }
 
   @override
-  void showInfoNotification(TranslationBuilder message, {Duration? duration = const Duration(seconds: 2)}) {
+  void showInfoNotification(TranslationBuilder message, {Duration? duration = const Duration(seconds: 4)}) {
     showNotification(message, NotificationType.info, duration: duration);
   }
 
   @override
-  void showWarnNotification(TranslationBuilder message, {Duration? duration = const Duration(seconds: 2)}) {
+  void showWarnNotification(TranslationBuilder message, {Duration? duration = const Duration(seconds: 4)}) {
     showNotification(message, NotificationType.warn, duration: duration);
   }
 
   @override
   void showSuccessNotification(
     TranslationBuilder message, {
-    Duration? duration = const Duration(seconds: 2),
+    Duration? duration = const Duration(seconds: 4),
   }) {
     showNotification(message, NotificationType.success, duration: duration);
   }

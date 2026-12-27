@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: Tanuvintech shapes; flat cards with a line.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:thingsboard_app/config/themes/app_colors.dart';
@@ -74,10 +75,10 @@ ElevatedButtonThemeData elevatedButtonTheme(Color primaryColor) =>
     foregroundColor: AppColors.white,
     padding: DesignTokens.buttonPaddingMedium,
     textStyle: TbTextStyles.button,
-    elevation: DesignTokens.elevationMedium,
+    elevation: 0,
     shadowColor: AppColors.black.withValues(alpha: 0.15),
     shape: RoundedRectangleBorder(
-      borderRadius: DesignTokens.borderRadiusSmall,
+      borderRadius: DesignTokens.borderRadiusRound,
     ),
     minimumSize: const Size(0, DesignTokens.buttonHeightMedium),
   ),
@@ -92,7 +93,7 @@ FilledButtonThemeData filledButtonTheme(Color primaryColor) =>
     padding: DesignTokens.buttonPaddingMedium,
     textStyle: TbTextStyles.button,
     shape: RoundedRectangleBorder(
-      borderRadius: DesignTokens.borderRadiusSmall,
+      borderRadius: DesignTokens.borderRadiusRound,
     ),
     minimumSize: const Size(0, DesignTokens.buttonHeightMedium),
   ),
@@ -107,7 +108,7 @@ OutlinedButtonThemeData outlinedButtonTheme(Color primaryColor) =>
     padding: DesignTokens.buttonPaddingMedium,
     textStyle: TbTextStyles.button,
     shape: RoundedRectangleBorder(
-      borderRadius: DesignTokens.borderRadiusSmall,
+      borderRadius: DesignTokens.borderRadiusRound,
     ),
     minimumSize: const Size(0, DesignTokens.buttonHeightMedium),
   ),
@@ -121,7 +122,7 @@ TextButtonThemeData textButtonTheme(Color primaryColor) =>
     padding: DesignTokens.buttonPaddingMedium,
     textStyle: TbTextStyles.button,
     shape: RoundedRectangleBorder(
-      borderRadius: DesignTokens.borderRadiusSmall,
+      borderRadius: DesignTokens.borderRadiusRound,
     ),
     minimumSize: const Size(0, DesignTokens.buttonHeightMedium),
   ),
@@ -137,15 +138,15 @@ DividerThemeData dividerTheme =
 
 
 CardThemeData cardTheme = 
-   CardThemeData(
-  color: AppColors.white,
-  shadowColor: AppColors.black.withValues(alpha: 0.1),
-  elevation: DesignTokens.elevationMedium,
-  shape: RoundedRectangleBorder(
-    borderRadius: DesignTokens.borderRadiusSmall,
-  ),
-  margin: DesignTokens.paddingSmall,
-);
+     CardThemeData(
+      color: AppColors.white,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: const BorderSide(color: AppColors.bordersLight),
+      ),
+      margin: DesignTokens.paddingSmall,
+    );
 
 
 BottomNavigationBarThemeData bottomNavigationBarTheme(Color primaryColor) =>
@@ -166,7 +167,8 @@ AppBarTheme appBarTheme =
   foregroundColor: AppColors.textPrimary,
   iconTheme: const IconThemeData(color: AppColors.iconSecondary),
   elevation: 0,
-  titleTextStyle: TbTextStyles.titleXs.copyWith(
+  titleTextStyle: TbTextStyles.titleSmall.copyWith(
+        fontWeight: FontWeight.w800,
             color: AppColors.textPrimary,
           ),
   centerTitle: false,
@@ -205,23 +207,23 @@ TextSelectionThemeData textSelectionTheme(Color primaryColor) =>
   ),
   focusedBorder: OutlineInputBorder(
     borderSide:  BorderSide(color: primaryColor, width: 2),
-    borderRadius: BorderRadius.circular(4),
+    borderRadius: BorderRadius.circular(12),
   ),
   enabledBorder: OutlineInputBorder(
-    borderSide: const BorderSide(color: AppColors.bordersLight),
-    borderRadius: BorderRadius.circular(4),
+    borderSide: const BorderSide(color: AppColors.fieldBorder),
+    borderRadius: BorderRadius.circular(12),
   ),
   border: OutlineInputBorder(
-    borderSide: const BorderSide(color: AppColors.bordersLight),
-    borderRadius: BorderRadius.circular(4),
+    borderSide: const BorderSide(color: AppColors.fieldBorder),
+    borderRadius: BorderRadius.circular(12),
   ),
   focusedErrorBorder: OutlineInputBorder(
     borderSide: const BorderSide(color: AppColors.borderError),
-    borderRadius: BorderRadius.circular(4),
+    borderRadius: BorderRadius.circular(12),
   ),
   errorBorder: OutlineInputBorder(
     borderSide: const BorderSide(color: AppColors.borderError),
-    borderRadius: BorderRadius.circular(4),
+    borderRadius: BorderRadius.circular(12),
   ),
   focusColor: AppColors.focusColor,
 );

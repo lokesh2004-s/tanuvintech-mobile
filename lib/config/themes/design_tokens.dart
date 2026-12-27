@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: rounder corners, pill buttons.
 import 'package:flutter/material.dart';
 
 /// Design tokens for consistent spacing, sizing, and styling
@@ -20,10 +21,10 @@ class DesignTokens {
 
   // Border radius tokens
   static const double radiusXs = 2.0;
-  static const double radiusSmall = 4.0;
-  static const double radiusMedium = 8.0;
-  static const double radiusLarge = 12.0;
-  static const double radiusXl = 16.0;
+  static const double radiusSmall = 12.0;
+  static const double radiusMedium = 14.0;
+  static const double radiusLarge = 18.0;
+  static const double radiusXl = 18.0;
   static const double radiusRound = 100.0;
 
   // Elevation tokens

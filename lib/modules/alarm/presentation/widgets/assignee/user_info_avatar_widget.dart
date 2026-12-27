@@ -1,5 +1,5 @@
+// Modified by Tanuvintech: system font.
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class UserInfoAvatarWidget extends StatelessWidget {
   const UserInfoAvatarWidget({
@@ -24,7 +24,7 @@ class UserInfoAvatarWidget extends StatelessWidget {
       child: Center(
         child: Text(
           shortName,
-          style: GoogleFonts.roboto(
+          style: const TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 14,
             letterSpacing: 1,

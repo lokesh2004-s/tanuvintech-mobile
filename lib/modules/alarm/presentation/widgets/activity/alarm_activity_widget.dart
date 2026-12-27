@@ -1,7 +1,9 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -37,7 +39,7 @@ class AlarmActivityWidget extends HookConsumerWidget {
           behavior: HitTestBehavior.opaque,
           child: Icon(
             Icons.refresh_rounded,
-            color: Colors.black.withValues(alpha: .54),
+            color: AppColors.textTertiary,
           ),
           onTap: () {
             getIt<AlarmActivityPaginationRepository>().pagingController
@@ -59,10 +61,10 @@ class AlarmActivityWidget extends HookConsumerWidget {
                       color: Colors.black.withValues(alpha: .03),
                       border: Border(
                         top: BorderSide(
-                          color: Colors.black.withValues(alpha: .12),
+                          color: const Color(0xFFE8DCC8),
                         ),
                         bottom: BorderSide(
-                          color: Colors.black.withValues(alpha: .12),
+                          color: const Color(0xFFE8DCC8),
                         ),
                       ),
                     ),

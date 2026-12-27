@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:stream_transform/stream_transform.dart';
@@ -87,7 +88,7 @@ class _TbAppSearchBarState extends State<TbAppSearchBar> {
         decoration: InputDecoration(
           border: InputBorder.none,
           hintStyle: TextStyle(
-            color: const Color(0xFF282828).withAlpha((255 * 0.38).ceil()),
+            color: const Color(0xFF1B2543).withAlpha((255 * 0.38).ceil()),
           ),
           contentPadding: const EdgeInsets.only(
             left: 15,

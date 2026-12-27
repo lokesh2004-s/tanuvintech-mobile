@@ -1,18 +1,27 @@
-## [ThingsBoard Mobile Application](https://thingsboard.io/products/mobile/) is an open-source project based on [Flutter](https://flutter.dev/)
-Powered by [ThingsBoard](https://thingsboard.io) IoT Platform
+# Tanuvintech mobile app (Android)
 
-Build your own IoT mobile application **with minimum coding efforts**
+Flutter 3.29.3. App id `com.tanuvintech.app`. Works with the Tanuvintech server in `../tanuvintech-iot`.
 
-## Please be informed the Web platform is not supported, because it's a part of our main platform!
+Home (what needs a look now), alarms (acknowledge, clear, assign, comment), devices, customers, assets, audit log, notifications, dashboards,
+profile, password change and two-factor sign-in, in English and Tamil.
 
-## Resources
+| File | For |
+|---|---|
+| `config/local.json` | test builds against the server on this PC (`10.0.2.2` is this PC seen from the Android emulator) |
+| `config/production.json` | the real addresses; copy `production.example.json`; not in git |
+| `tool/env.ps1` | paths of the build tools |
+| `tool/create-upload-key.ps1` | creates the signing key, once |
+| `tool/build-play-bundle.ps1` | tests, then builds the file for Google Play |
+| `docs/PLAY_STORE.md` | publishing, step by step |
+| `docs/PROVENANCE.md` | origin and licences |
 
-- [Getting started](https://thingsboard.io/docs/mobile/getting-started/) - learn how to set up and run your first IoT mobile app
-- [Customize your app](https://thingsboard.io/docs/mobile/customization/) - learn how to customize the app
-- [Publish your app](https://thingsboard.io/docs/mobile/release/) - learn how to publish app to Google Play or App Store
+Push notifications (a message while the app is closed) are **not active**: they need a Firebase project
+(`firebaseApiKey`, `firebaseAppId`, `firebaseSenderId`, `firebaseProjectId` in the config) and a server change, because
+the Tanuvintech server sends only to the website bell and email. The notification list in the app works.
 
-## Live demo app
+Test build on this PC:
 
-To be familiar with common app features try out our ThingsBoard Live mobile application available on Google Play and App Store
-- [Get it on Google Play](https://play.google.com/store/apps/details?id=org.thingsboard.demo.app&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1)
-- [Download on the App Store](https://apps.apple.com/us/app/thingsboard-live/id1594355695?itsct=apps_box_badge&amp;itscg=30200)
+```powershell
+. .\tool\env.ps1
+flutter build apk --release --target-platform android-x64 --dart-define-from-file=config/local.json
+```

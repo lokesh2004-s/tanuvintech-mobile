@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners; own card shape.
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -8,6 +9,8 @@ import 'package:thingsboard_app/modules/notification/widgets/notification_icon.d
 import 'package:thingsboard_app/thingsboard_client.dart';
 import 'package:thingsboard_app/utils/translation_utils.dart';
 import 'package:timeago/timeago.dart' as timeago;
+import 'package:thingsboard_app/config/themes/app_colors.dart';
+import 'package:thingsboard_app/tvt/ui/tvt_widgets.dart';
 
 class NotificationWidget extends StatelessWidget {
   const NotificationWidget({
@@ -51,15 +54,9 @@ class NotificationWidget extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
         decoration: BoxDecoration(
-          border:
-              notification.info?.alarmSeverity != null
-                  ? Border.all(
-                    color:
-                        notification.info?.alarmSeverity?.toColor() ??
-                        Colors.transparent,
-                  )
-                  : null,
-          borderRadius: BorderRadius.circular(5),
+          color: AppColors.white,
+          border: Border.all(color: AppColors.bordersLight),
+          borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -126,7 +123,7 @@ class NotificationWidget extends StatelessWidget {
                             child: isSelectionMode
                                 ? Icon(
                                     Icons.check_circle_outline,
-                                    color: Colors.black.withValues(alpha: 0.38),
+                                    color: AppColors.textTertiary,
                                   )
                                 : IconButton(
                                     onPressed:
@@ -134,7 +131,7 @@ class NotificationWidget extends StatelessWidget {
                                             onReadNotification(notification.id!.id!),
                                     icon: Icon(
                                       Icons.check_circle_outline,
-                                      color: Colors.black.withValues(alpha: 0.38),
+                                      color: AppColors.textTertiary,
                                     ),
                                   ),
                           ),
@@ -149,19 +146,9 @@ class NotificationWidget extends StatelessWidget {
                     ),
                     Visibility(
                       visible: severity != null,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: severity?.toColor().withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-                        padding: const EdgeInsets.all(5),
-                        child: Text(
-                          severity?.getTranslatedAlarmSeverity(context) ?? '',
-                          style: TextStyle(
-                            color: AlarmSeverity.CRITICAL.toColor(),
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                      child: TvtPill(
+                        severity?.getTranslatedAlarmSeverity(context) ?? '',
+                        severity?.toColor() ?? AppColors.stateOff,
                       ),
                     ),
                   ],

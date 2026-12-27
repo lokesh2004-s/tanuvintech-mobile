@@ -1,4 +1,6 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
 
 extension AlarmSeverityColors on AlarmSeverity {
@@ -12,7 +14,7 @@ extension AlarmSeverityColors on AlarmSeverity {
 
       AlarmSeverity.WARNING => const Color(0xFFFAA405),
 
-      AlarmSeverity.INDETERMINATE => Colors.black.withValues(alpha: 0.38),
+      AlarmSeverity.INDETERMINATE => AppColors.textTertiary,
     };
   }
 }

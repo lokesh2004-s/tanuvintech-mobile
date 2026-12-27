@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: large title with an amber line, round Back button, no shadow.
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -21,8 +22,9 @@ class TbAppBar extends HookConsumerWidget implements PreferredSizeWidget {
     this.canGoBack = true,
     this.backIcon,
   }) : preferredSize = Size.fromHeight(
-         kToolbarHeight + (showLoadingIndicator ? 4 : 0),
+         _height + (showLoadingIndicator ? 4 : 0),
        );
+  static const _height = 68.0;
   final Widget? leading;
   final Widget? title;
   final List<Widget>? actions;
@@ -53,13 +55,13 @@ class TbAppBar extends HookConsumerWidget implements PreferredSizeWidget {
       children: [
         AppBar(
           automaticallyImplyLeading: false,
-          leadingWidth: getLeading(context, isMainPage) is EmptyLeading ? 20 : 40,
+          leadingWidth: getLeading(context, isMainPage) is EmptyLeading ? 12 : 60,
           titleSpacing: 4,
+          toolbarHeight: _height,
           leading: getLeading(context, isMainPage),
           title: buildTitle(context),
           actions: actions,
-          elevation: elevation ?? 8,
-          shadowColor: shadowColor ?? const Color(0xFFFFFFFF).withAlpha(150),
+          elevation: 0,
           centerTitle: false,
         ),
         if (showLoadingIndicator)
@@ -78,23 +80,67 @@ class TbAppBar extends HookConsumerWidget implements PreferredSizeWidget {
   }
 
   Widget? getLeading(BuildContext context, bool isMainPage) {
-    if (leading != null) return leading;
+    if (leading != null) {
+      return leading is IconButton ? _round(leading!) : leading;
+    }
 
     if (canGoBack && context.canPop() && !isMainPage) {
-      return IconButton(
-        icon: backIcon ?? const Icon(Icons.arrow_back),
-        onPressed: context.pop,
+      return _round(
+        IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          icon: backIcon ?? const Icon(Icons.arrow_back, size: 22),
+          onPressed: context.pop,
+        ),
       );
     }
     return const EmptyLeading();
   }
+
+  Widget _round(Widget button) => Padding(
+    padding: const EdgeInsets.fromLTRB(12, 12, 4, 12),
+    child: Material(
+      color: AppColors.cream,
+      shape: const CircleBorder(),
+      child: button,
+    ),
+  );
 
   Widget? buildTitle(BuildContext context) {
     if (title == null) {
       return title;
     }
     if (title is Text) {
-      return buildTooltip(title! as Text, context);
+      return Padding(
+        padding: const EdgeInsets.only(left: 6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 4,
+          children: [
+            buildTooltip(
+              Text(
+                (title! as Text).data ?? '',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TbTextStyles.titleSmall.copyWith(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.primaryNavy,
+                ),
+              ),
+              context,
+            ),
+            Container(
+              width: 34,
+              height: 4,
+              decoration: BoxDecoration(
+                color: AppColors.accentAmber,
+                borderRadius: BorderRadius.circular(100),
+              ),
+            ),
+          ],
+        ),
+      );
     }
     if (title is Column) {
       final column = title! as Column;
@@ -103,7 +149,20 @@ class TbAppBar extends HookConsumerWidget implements PreferredSizeWidget {
       for (final e in (title! as Column).children) {
         if (e is Text) {
           if (!isTitleFound) {
-            newContent.add(buildTooltip(e, context));
+            newContent.add(
+            buildTooltip(
+              Text(
+                e.data ?? '',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TbTextStyles.titleXs.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.primaryNavy,
+                ),
+              ),
+              context,
+            ),
+          );
             isTitleFound = true;
             continue;
           }

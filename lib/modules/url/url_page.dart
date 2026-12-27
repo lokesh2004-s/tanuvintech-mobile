@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: external pages get no camera, microphone or location.
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:go_router/go_router.dart';
@@ -92,7 +93,7 @@ class _UrlPageState extends State<UrlPage> with AutomaticKeepAliveClientMixin {
                     onPermissionRequest: (controller, request) async {
                       return PermissionResponse(
                         resources: request.resources,
-                        action: PermissionResponseAction.GRANT,
+                        action: PermissionResponseAction.DENY,
                       );
                     },
                     onTitleChanged: (_, title) {

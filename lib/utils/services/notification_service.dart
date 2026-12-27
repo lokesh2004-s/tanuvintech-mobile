@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: notification icon.
 import 'dart:async';
 import 'dart:convert';
 
@@ -115,7 +116,7 @@ class NotificationService {
 
   Future<void> _initFlutterLocalNotificationsPlugin() async {
     const initializationSettingsAndroid = AndroidInitializationSettings(
-      '@drawable/ic_launcher_foreground',
+      '@drawable/ic_notification',
     );
 
     const initializationSettingsIOS = DarwinInitializationSettings();

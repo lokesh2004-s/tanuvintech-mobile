@@ -1,5 +1,7 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/alarm/domain/entities/assignee_entity.dart';
@@ -63,9 +65,9 @@ class AssigneeListWidget extends StatelessWidget {
               Container(
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: Colors.black.withValues(alpha: 0.12),
+                    color: AppColors.bordersLight,
                   ),
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 margin: const EdgeInsets.only(left: 12, right: 12, bottom: 8),
                 width: double.infinity,
@@ -76,7 +78,7 @@ class AssigneeListWidget extends StatelessWidget {
                         decoration: InputDecoration(
                           border: InputBorder.none,
                           hintStyle: TextStyle(
-                            color: Colors.black.withValues(alpha: 0.38),
+                            color: AppColors.textTertiary,
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
                           ),
@@ -98,7 +100,7 @@ class AssigneeListWidget extends StatelessWidget {
                     ),
                     Icon(
                       Icons.search,
-                      color: Colors.black.withValues(alpha: 0.54),
+                      color: AppColors.textTertiary,
                       size: 24,
                     ),
                     const SizedBox(width: 16),
@@ -139,10 +141,10 @@ class AssigneeListWidget extends StatelessWidget {
                                 UserInfoWidget(
                                   avatar: Icon(
                                     Icons.account_circle,
-                                    color: Colors.black.withValues(alpha: 0.38),
+                                    color: AppColors.textTertiary,
                                     size: 32,
                                   ),
-                                  name: 'Assigned to me',
+                                  name: S.of(context).assignedToMe,
                                   onUserTap: (id) {
                                     Navigator.of(context).pop();
                                     getIt<AssigneeBloc>().add(

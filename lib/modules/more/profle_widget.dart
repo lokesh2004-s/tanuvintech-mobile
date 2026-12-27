@@ -1,8 +1,9 @@
+// Modified by Tanuvintech: moved import; larger name.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
-import 'package:thingsboard_app/core/auth/noauth/presentation/widgets/endpoint_name_widget.dart';
+import 'package:thingsboard_app/widgets/endpoint_name_widget.dart';
 import 'package:thingsboard_app/core/usecases/user_details_usecase.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -57,14 +58,14 @@ class ProfileWidget extends StatelessWidget {
                 children: [
                   Text(
                     userDetails.displayName,
-                    style: TbTextStyles.labelLarge.copyWith(
+                    style: TbTextStyles.titleXs.copyWith(fontWeight: FontWeight.w800,
                       color: AppColors.textSecondary,
                     ),
                   ),
                   Text(
                     getAuthorityName(context, user),
                     style: TbTextStyles.labelSmall.copyWith(
-                      color: AppColors.textDisabled,
+                      color: AppColors.textTertiary,
                     ),
                   ),
                 ],

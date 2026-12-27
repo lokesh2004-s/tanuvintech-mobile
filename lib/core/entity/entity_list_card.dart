@@ -1,6 +1,8 @@
+// Modified by Tanuvintech: own card shape.
 import 'package:flutter/material.dart';
 
 import 'package:thingsboard_app/core/entity/entities_base.dart';
+import 'package:thingsboard_app/tvt/ui/tvt_widgets.dart';
 
 class EntityListCard<T> extends StatelessWidget {
 
@@ -21,37 +23,13 @@ class EntityListCard<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        margin:
-            _listWidgetCard ? const EdgeInsets.only(right: 8) : EdgeInsets.zero,
-        decoration: _listWidgetCard
-            ? BoxDecoration(
-                border: Border.all(
-                  color: const Color(0xFFDEDEDE),
-                ),
-                borderRadius: BorderRadius.circular(4),
-              )
-            : BoxDecoration(
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withAlpha((255 * 0.05).ceil()),
-                    blurRadius: 6.0,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-        child: Card(
-          margin: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(4),
-          ),
-          elevation: 0,
-          child: _entityCardWidgetBuilder(context, _entity),
-        ),
+    return Padding(
+      padding:
+          _listWidgetCard ? const EdgeInsets.only(right: 8) : EdgeInsets.zero,
+      child: TvtCard(
+        onTap: _onEntityTap == null ? null : () => _onEntityTap(_entity),
+        child: _entityCardWidgetBuilder(context, _entity),
       ),
-      onTap: () => _onEntityTap?.call(_entity),
     );
   }
 }

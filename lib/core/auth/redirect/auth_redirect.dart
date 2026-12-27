@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: no QR sign-in route.
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -5,7 +6,6 @@ import 'package:riverpod/riverpod.dart';
 
 import 'package:thingsboard_app/config/routes/v2/redirects/redirect.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/login_routes.dart';
-import 'package:thingsboard_app/config/routes/v2/routes_config/routes/noauth_routes.dart';
 import 'package:thingsboard_app/config/routes/v2/routes_config/routes/ui_utils_routes.dart';
 import 'package:thingsboard_app/core/auth/login/provider/login_provider.dart';
 
@@ -27,9 +27,6 @@ class AuthRedirect implements Redirect {
       return null;
     }
     if (path == UiUtilsRoutes.qrCodeScan) {
-      return null;
-    }
-    if (path == noAuthPath) {
       return null;
     }
 final loginPath= isLoginPath(state);

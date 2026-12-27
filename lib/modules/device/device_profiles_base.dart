@@ -1,15 +1,18 @@
+// Modified by Tanuvintech: own device overview and profile cards.
 import 'dart:async';
 
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
+import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/constants/assets_path.dart';
 import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
+import 'package:thingsboard_app/tvt/ui/tvt_widgets.dart';
 import 'package:thingsboard_app/utils/services/device_profile/device_profile_cache.dart';
 import 'package:thingsboard_app/utils/services/device_profile/model/cached_device_profile.dart';
 import 'package:thingsboard_app/utils/services/entity_query_api.dart';
@@ -41,7 +44,7 @@ mixin DeviceProfilesBase on EntitiesBase<DeviceProfileInfo, PageLink> {
   @override
   void onEntityTap(DeviceProfileInfo deviceProfile, WidgetRef ref) {
     getIt<ThingsboardAppRouter>().navigateTo(
-      '/devices/deviceList?deviceType=${Uri.encodeComponent(deviceProfile.name)}',
+      '/deviceList?deviceType=${Uri.encodeComponent(deviceProfile.name)}',
     );
   }
 
@@ -138,150 +141,65 @@ class _AllDevicesCardState extends State<AllDevicesCard> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withAlpha((255 * 0.05).ceil()),
-              blurRadius: 6.0,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Card(
-          margin: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-          elevation: 0,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 15),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      S.of(context).allDevices,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                        height: 20 / 14,
+    void open(String query) =>
+        getIt<ThingsboardAppRouter>().navigateTo('/deviceList$query');
+    return StreamBuilder<int?>(
+      stream: _activeDevicesCount.stream,
+      builder:
+          (context, activeSnapshot) => StreamBuilder<int?>(
+            stream: _inactiveDevicesCount.stream,
+            builder: (context, inactiveSnapshot) {
+              final active = activeSnapshot.data;
+              final inactive = inactiveSnapshot.data;
+              return TvtCard(
+                color: AppColors.cream,
+                onTap: () => open(''),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    spacing: 14,
+                    children: [
+                      TvtRing(
+                        part: active ?? 0,
+                        total: (active ?? 0) + (inactive ?? 0),
                       ),
-                    ),
-                    const Icon(Icons.arrow_forward, size: 18),
-                  ],
-                ),
-              ),
-              const Divider(height: 1),
-              Padding(
-                padding: EdgeInsets.zero,
-                child: Row(
-                  children: [
-                    Flexible(
-                      fit: FlexFit.tight,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        child: Container(
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: StreamBuilder<int?>(
-                            stream: _activeDevicesCount.stream,
-                            builder: (context, snapshot) {
-                              if (snapshot.hasData) {
-                                final deviceCount = snapshot.data!;
-                                return _buildDeviceCount(
-                                  context,
-                                  true,
-                                  deviceCount,
-                                );
-                              } else {
-                                return Center(
-                                  child: SizedBox(
-                                    height: 20,
-                                    width: 20,
-                                    child: CircularProgressIndicator(
-                                      valueColor: AlwaysStoppedAnimation(
-                                        Theme.of(context).colorScheme.primary,
-                                      ),
-                                      strokeWidth: 2.5,
-                                    ),
-                                  ),
-                                );
-                              }
-                            },
-                          ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(left: 12),
+                              child: Text(
+                                S.of(context).allDevices,
+                                style: TbTextStyles.titleXs.copyWith(
+                                  color: AppColors.primaryNavy,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                            TvtCountTile(
+                              label: S.of(context).active,
+                              color: AppColors.stateOk,
+                              count: active,
+                              // translate-me-ignore-next-line
+                              onTap: () => open('?active=true'),
+                            ),
+                            TvtCountTile(
+                              label: S.of(context).inactive,
+                              color: AppColors.stateOff,
+                              count: inactive,
+                              // translate-me-ignore-next-line
+                              onTap: () => open('?active=false'),
+                            ),
+                          ],
                         ),
-                        onTap: () {
-                          getIt<ThingsboardAppRouter>()
-                          // translate-me-ignore-next-line
-                          .navigateTo('/devices/deviceList?active=true');
-                        },
                       ),
-                    ),
-                    // SizedBox(width: 4),
-                    const SizedBox(
-                      width: 1,
-                      height: 40,
-                      child: VerticalDivider(width: 1),
-                    ),
-                    Flexible(
-                      fit: FlexFit.tight,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        child: Container(
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: StreamBuilder<int?>(
-                            stream: _inactiveDevicesCount.stream,
-                            builder: (context, snapshot) {
-                              if (snapshot.hasData) {
-                                final deviceCount = snapshot.data!;
-                                return _buildDeviceCount(
-                                  context,
-                                  false,
-                                  deviceCount,
-                                );
-                              } else {
-                                return Center(
-                                  child: SizedBox(
-                                    height: 20,
-                                    width: 20,
-                                    child: CircularProgressIndicator(
-                                      valueColor: AlwaysStoppedAnimation(
-                                        Theme.of(context).colorScheme.primary,
-                                      ),
-                                      strokeWidth: 2.5,
-                                    ),
-                                  ),
-                                );
-                              }
-                            },
-                          ),
-                        ),
-                        onTap: () {
-                          getIt<ThingsboardAppRouter>()
-                          // translate-me-ignore-next-line
-                          .navigateTo('/devices/deviceList?active=false');
-                        },
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              );
+            },
           ),
-        ),
-      ),
-      onTap: () {
-        getIt<ThingsboardAppRouter>().navigateTo('/devices/deviceList');
-      },
     );
   }
 }
@@ -338,190 +256,58 @@ class _DeviceProfileCardState extends State<DeviceProfileCard> {
         semanticsLabel: 'Device profile',
       );
     }
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(4),
-      child: Column(
-        children: [
-          Expanded(
-            child: Padding(padding: const EdgeInsets.all(16), child: image),
-          ),
-          SizedBox(
-            height: 44,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              child: Center(
-                child: AutoSizeText(
-                  entity.name,
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14,
-                    height: 20 / 14,
-                  ),
+    void open(bool active) => getIt<ThingsboardAppRouter>().navigateTo(
+      // translate-me-ignore-next-line
+      '/deviceList?active=$active&deviceType=${Uri.encodeComponent(entity.name)}',
+    );
+    return FutureBuilder<CachedDeviceProfileInfo>(
+      future: countedProfile,
+      builder: (context, snapshot) {
+        final counts =
+            snapshot.connectionState == ConnectionState.done
+                ? snapshot.data
+                : null;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: Ink(
+                color: AppColors.cream,
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 8,
+                  children: [
+                    Expanded(child: image),
+                    Text(
+                      entity.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TbTextStyles.labelLarge.copyWith(
+                        color: AppColors.primaryNavy,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
-          ),
-          const Divider(height: 1),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            child: FutureBuilder<CachedDeviceProfileInfo>(
-              future: countedProfile,
-              builder: (context, snapshot) {
-                if (snapshot.hasData &&
-                    snapshot.connectionState == ConnectionState.done) {
-                  final deviceCount = snapshot.data!;
-                  return _buildDeviceCount(
-                    context,
-                    true,
-                    deviceCount.activeCount!,
-                  );
-                } else {
-                  return SizedBox(
-                    height: 40,
-                    child: Center(
-                      child: SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(
-                          valueColor: AlwaysStoppedAnimation(
-                            Theme.of(context).colorScheme.primary,
-                          ),
-                          strokeWidth: 2.5,
-                        ),
-                      ),
-                    ),
-                  );
-                }
-              },
+            TvtCountTile(
+              label: S.of(context).active,
+              color: AppColors.stateOk,
+              count: counts?.activeCount,
+              onTap: () => open(true),
             ),
-            onTap: () {
-              getIt<ThingsboardAppRouter>().navigateTo(
-                // translate-me-ignore-next-line
-                '/devices/deviceList?active=true&deviceType=${Uri.encodeComponent(entity.name)}',
-              );
-            },
-          ),
-          const Divider(height: 1),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            child: FutureBuilder<CachedDeviceProfileInfo>(
-              future: countedProfile,
-              builder: (context, snapshot) {
-                if (snapshot.hasData &&
-                    snapshot.connectionState == ConnectionState.done) {
-                  final deviceCount = snapshot.data!;
-                  return _buildDeviceCount(
-                    context,
-                    false,
-                    deviceCount.inactiveCount!,
-                  );
-                } else {
-                  return SizedBox(
-                    height: 40,
-                    child: Center(
-                      child: SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(
-                          valueColor: AlwaysStoppedAnimation(
-                            Theme.of(context).colorScheme.primary,
-                          ),
-                          strokeWidth: 2.5,
-                        ),
-                      ),
-                    ),
-                  );
-                }
-              },
+            TvtCountTile(
+              label: S.of(context).inactive,
+              color: AppColors.stateOff,
+              count: counts?.inactiveCount,
+              onTap: () => open(false),
             ),
-            onTap: () {
-              getIt<ThingsboardAppRouter>().navigateTo(
-                // translate-me-ignore-next-line
-                '/devices/deviceList?active=false&deviceType=${Uri.encodeComponent(entity.name)}',
-              );
-            },
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-Widget _buildDeviceCount(BuildContext context, bool active, int count) {
-  final Color color =
-      active ? const Color(0xFF008A00) : const Color(0xFFAFAFAF);
-  return Padding(
-    padding: const EdgeInsets.all(12),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          children: [
-            Stack(
-              children: [
-                Icon(Icons.devices_other, size: 16, color: color),
-                if (!active)
-                  CustomPaint(
-                    size: const Size.square(16),
-                    painter: StrikeThroughPainter(color: color, offset: 2),
-                  ),
-              ],
-            ),
-            const SizedBox(width: 8.67),
-            Text(
-              active ? S.of(context).active : S.of(context).inactive,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                height: 16 / 12,
-                color: color,
-              ),
-            ),
-            const SizedBox(width: 8.67),
-            Text(
-              count.toString(),
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                height: 16 / 12,
-                color: color,
-              ),
-            ),
+            const SizedBox(height: 4),
           ],
-        ),
-        const Icon(Icons.chevron_right, size: 16, color: Color(0xFFACACAC)),
-      ],
-    ),
-  );
-}
-
-class StrikeThroughPainter extends CustomPainter {
-  StrikeThroughPainter({required this.color, this.offset = 0});
-  final Color color;
-  final double offset;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = color;
-    paint.strokeWidth = 1.5;
-    canvas.drawLine(
-      Offset(offset, offset),
-      Offset(size.width - offset, size.height - offset),
-      paint,
+        );
+      },
     );
-    paint.color = Colors.white;
-    canvas.drawLine(
-      const Offset(2, 0),
-      Offset(size.width + 2, size.height),
-      paint,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant StrikeThroughPainter oldDelegate) {
-    return color != oldDelegate.color;
   }
 }

@@ -1,8 +1,10 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'dart:math';
 
 import 'package:expandable/expandable.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
@@ -41,8 +43,8 @@ class _AlarmDetailsWidgetState extends State<AlarmDetailsWidget>
       child: ScrollOnExpand(
         child: Container(
           decoration: BoxDecoration(
-            border: Border.all(color: Colors.black.withValues(alpha: .12)),
-            borderRadius: BorderRadius.circular(6),
+            border: Border.all(color: const Color(0xFFE8DCC8)),
+            borderRadius: BorderRadius.circular(20),
           ),
           child: ExpandablePanel(
             theme: const ExpandableThemeData(hasIcon: false),
@@ -54,7 +56,7 @@ class _AlarmDetailsWidgetState extends State<AlarmDetailsWidget>
                   Text(
                     S.of(context).details,
                     style: TbTextStyles.labelLarge.copyWith(
-                      color: Colors.black.withValues(alpha: .76),
+                      color: AppColors.primaryNavy,
                     ),
                   ),
                   RotationTransition(
@@ -66,7 +68,7 @@ class _AlarmDetailsWidgetState extends State<AlarmDetailsWidget>
                       angle: pi / 2,
                       child: Icon(
                         Icons.arrow_left_outlined,
-                        color: Colors.black.withValues(alpha: .38),
+                        color: const Color(0xFF62667A),
                       ),
                     ),
                   ),

@@ -1,5 +1,4 @@
+// Modified by Tanuvintech: unused keys removed.
 abstract final class DatabaseKeys {
-  static const thingsBoardApiEndpointKey = 'thingsBoardApiEndpoint';
   static const initialAppLink = 'initialAppLink';
-  static const selectedRegion = 'selectedRegion';
 }

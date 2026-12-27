@@ -1,15 +1,15 @@
+// Modified by Tanuvintech: own customer and tenant card; Tanuvintech colours and corners.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:intl/intl.dart';
-import 'package:thingsboard_app/config/themes/app_colors.dart';
-import 'package:thingsboard_app/config/themes/design_tokens.dart';
-import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
+import 'package:thingsboard_app/tvt/retry.dart';
+import 'package:thingsboard_app/tvt/ui/tvt_widgets.dart';
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 import 'package:thingsboard_app/utils/ui/pagination_widgets/first_page_exception_widget.dart';
 import 'package:thingsboard_app/utils/utils.dart';
@@ -25,6 +25,11 @@ class EntityCardSettings {
 
 mixin EntitiesBase<T, P> {
   final entityDateFormat = DateFormat('yyyy-MM-dd');
+
+  String? entityDate(int? time) =>
+      time == null
+          ? null
+          : entityDateFormat.format(DateTime.fromMillisecondsSinceEpoch(time));
 
   String title(BuildContext context);
 
@@ -63,66 +68,14 @@ mixin ContactBasedBase<T extends ContactBased, P> on EntitiesBase<T, P> {
   @override
   Widget buildEntityListCard(BuildContext context, T contact) {
     final address = Utils.contactToShortAddress(contact);
-    return Container(
-      constraints: const BoxConstraints(minHeight: 56),
-      decoration: BoxDecoration(borderRadius: DesignTokens.borderRadiusSmall),
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-      child: Row(
-        spacing: 12,
-        children: [
-          Icon(Icons.group, color: AppColors.iconDisabled),
-          Flexible(
-            fit: FlexFit.tight,
-            child: Column(
-              spacing: 4,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        contact.getName(),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TbTextStyles.labelLarge.copyWith(
-                          color: Colors.black.withValues(alpha: .87),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      entityDateFormat.format(
-                        DateTime.fromMillisecondsSinceEpoch(
-                          contact.createdTime!,
-                        ),
-                      ),
-                      style: TbTextStyles.bodyMedium.copyWith(
-                        color: Colors.black.withValues(alpha: .54),
-                      ),
-                    ),
-                  ],
-                ),
-
-                if (contact.email != null)
-                  Text(
-                    contact.email!,
-                    style: TbTextStyles.labelSmall.copyWith(
-                      color: AppColors.textTertiary,
-                    ),
-                  ),
-                if (address != null)
-                  Text(
-                    address,
-                    style: TbTextStyles.labelSmall.copyWith(
-                      color: AppColors.textTertiary,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
+    return TvtCardContent(
+      title: contact.getName(),
+      values: [
+        (S.of(context).email, contact.email),
+        (S.of(context).phone, contact.phone),
+        (S.of(context).address, address),
+        (S.of(context).created, entityDate(contact.createdTime)),
+      ],
     );
   }
 }
@@ -196,7 +149,7 @@ abstract class BaseEntitiesWidget<T, P> extends ConsumerStatefulWidget
           ? Text(
             S.of(context).searchResults,
             style: const TextStyle(
-              color: Color(0xFFAFAFAF),
+              color: Color(0xFF62667A),
               fontSize: 16,
               height: 24 / 16,
             ),
@@ -270,7 +223,9 @@ abstract class BaseEntitiesState<T, P> extends ConsumerState<BaseEntitiesWidget<
       _dataLoading = true;
       try {
         overlayService.hideNotification();
-        final pageData = await widget.fetchEntities(pageKey, refresh: refresh);
+        final pageData = await readWithRetry(
+          () => widget.fetchEntities(pageKey, refresh: refresh),
+        );
         final isLastPage = !pageData.hasNext;
         if (refresh) {
           final state = pagingController.value;

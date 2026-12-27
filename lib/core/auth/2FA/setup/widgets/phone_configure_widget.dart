@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: translated texts.
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -35,14 +36,14 @@ class PhoneConfigureWidget extends TwoFaConfigWidget<SmsTwoFaAccountConfig> {
           validators: [PhoneValidators.valid, PhoneValidators.required],
         ),
         'countryCode': FormControl<Country>(
-          value: CountryService().findByCode('US'),
+          value: CountryService().findByCode('IN'),
         ),
       }),
     );
 
     final phoneController = useMemoized(
       () => PhoneController(
-        initialValue: PhoneNumber(isoCode: IsoCode.fromJson('US'), nsn: ''),
+        initialValue: PhoneNumber(isoCode: IsoCode.fromJson('IN'), nsn: ''),
       ),
     );
 

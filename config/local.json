@@ -1,0 +1,4 @@
+{
+  "thingsboardApiEndpoint": "http://10.0.2.2:8080",
+  "thingsboardOAuth2CallbackUrlScheme": "com.tanuvintech.app.auth"
+}

@@ -1,7 +1,9 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:focused_menu/focused_menu.dart';
 import 'package:focused_menu/modals.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/core/usecases/user_details_usecase.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
@@ -56,7 +58,7 @@ class _UserCommentState extends State<UserCommentWidget> {
           title: Text(S.of(context).edit, style: TbTextStyles.bodyRegular),
           trailingIcon: Icon(
             Icons.edit_rounded,
-            color: Colors.black.withValues(alpha: .54),
+            color: AppColors.textTertiary,
           ),
           onPressed: () {
             if(widget.activity.id != null) {
@@ -151,14 +153,14 @@ class _UserCommentState extends State<UserCommentWidget> {
                 Text(
                   '${widget.activity.firstName ?? ''} ${widget.activity.lastName ?? ''}',
                   style: TbTextStyles.labelLarge.copyWith(
-                    color: Colors.black.withValues(alpha: .76),
+                    color: AppColors.primaryNavy,
                   ),
                 ),
                 const SizedBox(width: 4),
                 Text(
                   timeago.format(DateTime.now().subtract(diff)),
                   style: TbTextStyles.bodyMedium.copyWith(
-                    color: Colors.black.withValues(alpha: .38),
+                    color: const Color(0xFF62667A),
                   ),
                 ),
                 const SizedBox(width: 4),
@@ -167,7 +169,7 @@ class _UserCommentState extends State<UserCommentWidget> {
                   child: Text(
                     ' ${S.of(context).edited}',
                     style: TbTextStyles.bodyMedium.copyWith(
-                      color: Colors.black.withValues(alpha: .38),
+                      color: const Color(0xFF62667A),
                     ),
                   ),
                 ),
@@ -176,7 +178,7 @@ class _UserCommentState extends State<UserCommentWidget> {
             Text(
               (widget.activity.comment as AlarmCommentJsonNode).text,
               style: TbTextStyles.bodyLarge.copyWith(
-                color: Colors.black.withValues(alpha: .54),
+                color: AppColors.textTertiary,
               ),
             ),
           ],

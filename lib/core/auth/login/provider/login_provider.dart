@@ -1,3 +1,4 @@
+// Modified by Tanuvintech: English (en_US) and Tamil (ta_IN), the same codes as the website.
 import 'dart:async';
 import 'dart:developer';
 
@@ -15,6 +16,7 @@ import 'package:thingsboard_app/utils/services/firebase/i_firebase_service.dart'
 import 'package:thingsboard_app/utils/services/notification_service.dart';
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
+import 'package:thingsboard_app/utils/utils.dart';
 import 'package:thingsboard_client/thingsboard_client.dart';
 
 part 'login_provider.g.dart';
@@ -42,6 +44,7 @@ class Login extends _$Login {
         state.isFullyAuthenticated()) {
       await getIt<NotificationService>().logout();
     }
+    getIt<ITbClientService>().forgetSession();
     await _tbClient.logout(requestConfig: RequestConfig(ignoreErrors: true));
   }
 
@@ -61,7 +64,17 @@ class Login extends _$Login {
       );
       return;
     }
-    await _onFullyLoggedIn();
+    try {
+      await _onFullyLoggedIn();
+    } catch (e) {
+      log('loading the user failed: $e');
+      if (Utils.isServerUnavailable(e)) {
+        // Waits for the connection; then this runs again.
+        await getIt<ITbClientService>().connect();
+      } else {
+        await logout();
+      }
+    }
   }
 
   Future<bool> login(String email, String password) async {
@@ -93,7 +106,7 @@ class Login extends _$Login {
       (l) => l.toString() == langStr || l.languageCode == langStr,
     );
 
-    await S.load(locale ?? const Locale('en'));
+    await S.load(locale ?? const Locale('en', 'US'));
 
     state = state.copyWith(
       isUserLoaded: true,

@@ -1,5 +1,7 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/bloc/alarm_types/bloc.dart';
@@ -23,8 +25,8 @@ class AlarmTypesWidget extends StatelessWidget {
       child: Container(
         constraints: const BoxConstraints(minHeight: 38),
         decoration: BoxDecoration(
-          border: Border.all(color: Colors.black.withValues(alpha: 0.12)),
-          borderRadius: BorderRadius.circular(4),
+          border: Border.all(color: AppColors.bordersLight),
+          borderRadius: BorderRadius.circular(20),
         ),
         width: double.infinity,
         child: BlocBuilder<AlarmTypesBloc, AlarmTypesState>(
@@ -59,7 +61,7 @@ class AlarmTypesWidget extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w400,
-                            color: Colors.black.withValues(alpha: 0.38),
+                            color: AppColors.textTertiary,
                           ),
                         ),
                       ),
@@ -95,7 +97,7 @@ class AlarmTypesWidget extends StatelessWidget {
                                 child: Text(
                                   state.selectedTypes.elementAt(index),
                                   style: TextStyle(
-                                    color: Colors.black.withValues(alpha: 0.87),
+                                    color: AppColors.primaryNavy,
                                     fontWeight: FontWeight.w400,
                                     fontSize: 14,
                                   ),
@@ -115,7 +117,7 @@ class AlarmTypesWidget extends StatelessWidget {
                                 },
                                 child: Icon(
                                   Icons.close,
-                                  color: Colors.black.withValues(alpha: 0.54),
+                                  color: AppColors.textTertiary,
                                 ),
                               ),
                             ],
@@ -141,7 +143,7 @@ class AlarmTypesWidget extends StatelessWidget {
                             S.of(context).plusAlarmType,
                             style: TextStyle(
                               fontSize: 14,
-                              color: Colors.black.withValues(alpha: 0.38),
+                              color: AppColors.textTertiary,
                               fontWeight: FontWeight.w400,
                             ),
                           ),

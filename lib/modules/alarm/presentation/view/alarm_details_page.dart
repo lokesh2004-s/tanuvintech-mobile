@@ -1,5 +1,7 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -63,7 +65,7 @@ class _AlarmDetailsPageState extends State<AlarmDetailsPage> {
                   title: Text(
                     state.alarmInfo.type,
                     style: TbTextStyles.titleXs.copyWith(
-                      color: Colors.black.withValues(alpha: .87),
+                      color: AppColors.primaryNavy,
                     ),
                   ),
                 ),
@@ -107,7 +109,7 @@ class _AlarmDetailsPageState extends State<AlarmDetailsPage> {
                   title: Text(
                     S.of(context).failedToLoadAlarmDetails,
                     style: TbTextStyles.titleXs.copyWith(
-                      color: Colors.black.withValues(alpha: .87),
+                      color: AppColors.primaryNavy,
                     ),
                   ),
                 ),

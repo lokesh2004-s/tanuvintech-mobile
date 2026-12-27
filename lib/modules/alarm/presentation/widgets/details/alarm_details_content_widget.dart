@@ -1,4 +1,6 @@
+// Modified by Tanuvintech: Tanuvintech colours and corners.
 import 'package:flutter/material.dart';
+import 'package:thingsboard_app/config/themes/app_colors.dart';
 import 'package:thingsboard_app/config/themes/tb_text_styles.dart';
 
 class AlarmDetailsContentWidget extends StatelessWidget {
@@ -26,7 +28,7 @@ class AlarmDetailsContentWidget extends StatelessWidget {
             Text(
               title,
               style: TbTextStyles.bodyLarge.copyWith(
-                color: Colors.black.withValues(alpha: .38),
+                color: const Color(0xFF62667A),
               ),
             ),
             SizedBox(
@@ -37,7 +39,7 @@ class AlarmDetailsContentWidget extends StatelessWidget {
                 style:
                     detailsStyle ??
                     TbTextStyles.bodyLarge.copyWith(
-                      color: Colors.black.withValues(alpha: .76),
+                      color: AppColors.primaryNavy,
                     ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

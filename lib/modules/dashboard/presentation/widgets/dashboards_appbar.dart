@@ -1,8 +1,10 @@
+// Modified by Tanuvintech: logo; page title.
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 
 import 'package:thingsboard_app/constants/assets_path.dart';
+import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/widgets/tb_app_bar.dart';
@@ -27,19 +29,16 @@ class DashboardsAppbar extends StatelessWidget {
         leading:
             leading,
         elevation: dashboardState ? 0 : 8,
-        title: Center(
-          child: SizedBox(
-            height: 24,
-            child: SvgPicture.asset(
-              ThingsboardImage.thingsBoardWithTitle,
-              colorFilter: ColorFilter.mode(
-                Theme.of(context).primaryColor,
-                BlendMode.srcIn,
-              ),
-              semanticsLabel: 'ThingsBoard Logo',
-            ),
-          ),
-        ),
+        title:
+            dashboardState
+                ? Center(
+                  child: SvgPicture.asset(
+                    ThingsboardImage.logoWithTitle,
+                    height: 24,
+                    semanticsLabel: 'Tanuvintech',
+                  ),
+                )
+                : Text(S.of(context).dashboards(2)),
         actions: [
           if (getIt<ITbClientService>().client.isSystemAdmin())
             IconButton(
